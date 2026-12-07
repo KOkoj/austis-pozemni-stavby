@@ -261,13 +261,13 @@
   ];
 
   const heroChoreoStages = [
-    { name: "lines", at: 0 },
-    { name: "header", at: 0.06 },
-    { name: "label", at: 0.22 },
-    { name: "copy", at: 0.34 },
-    { name: "copy-detail", at: 0.5 },
-    { name: "emphasis", at: 0.8 },
-    { name: "settled", at: 0.96 },
+    { name: "lines", at: 0.12 },
+    { name: "header", at: 0.18 },
+    { name: "label", at: 0.3 },
+    { name: "copy", at: 0.36 },
+    { name: "copy-detail", at: 0.48 },
+    { name: "emphasis", at: 0.7 },
+    { name: "settled", at: 0.9 },
   ];
 
   function applyHeroChoreoStage(section, stageName) {
@@ -397,12 +397,23 @@
         video: document.querySelector(".mobile-hero-video"),
         still: document.querySelector(".mobile-hero-still"),
       },
-    ].filter(({ section, video, still }) => section && video && still);
+    ].filter(({ section, still }) => section && still);
 
-    const skipHeroChoreo = true;
+    const isHome = document.body.classList.contains("home-page");
+    const SESSION_KEY = "aps-hero-played";
+    let hasPlayedHero = false;
+    try {
+      hasPlayedHero = window.sessionStorage.getItem(SESSION_KEY) === "1";
+    } catch (e) {}
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const staticChoreoDuration = 2.35;
+    const skipHeroChoreo = !isHome || hasPlayedHero || prefersReducedMotion;
+    if (isHome && !prefersReducedMotion) {
+      try {
+        window.sessionStorage.setItem(SESSION_KEY, "1");
+      } catch (e) {}
+    }
+    const staticChoreoDuration = hasPlayedHero ? 2.05 : 2.35;
     const blendCrossfadeMs = 720;
     const blendLeadSeconds = blendCrossfadeMs / 1000;
     let heroLinesStarted = false;
@@ -456,10 +467,11 @@
 
     function markHeroReady(section, video) {
       section.classList.add("hero-is-ready");
-      video.classList.add("is-active");
-
-      if (Number.isFinite(video.duration)) {
-        section.style.setProperty("--hero-duration", `${getPlaybackDuration(video.duration).toFixed(3)}s`);
+      if (video) {
+        video.classList.add("is-active");
+        if (Number.isFinite(video.duration)) {
+          section.style.setProperty("--hero-duration", `${getPlaybackDuration(video.duration).toFixed(3)}s`);
+        }
       }
     }
 
@@ -498,6 +510,7 @@
       const isDesktopHero = section.classList.contains("hero");
       const wantsVideo =
         isDesktopHero &&
+        video &&
         !prefersReducedMotion &&
         Boolean(video.dataset.src || video.getAttribute("src"));
 
