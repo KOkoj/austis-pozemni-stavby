@@ -78,7 +78,7 @@
   --hero-copy-split: calc(var(--content-left) + var(--hero-main-width));
   --bleed-width: max(1440px, calc(100vw / var(--scale)));
   --bleed-left: calc((1440px - var(--bleed-width)) / 2);
-  --scroll-nav-top-gap: 12px;
+  --scroll-nav-top-gap: 0px;
   --scroll-nav-bar-height: 56px;
   --scroll-nav-float-width: min(
     calc(100vw - 2 * var(--page-gutter)),
@@ -3124,17 +3124,17 @@ button.project-link {
 }
 
 .scroll-nav-bar {
-  --scroll-nav-hide-distance: calc(var(--scroll-nav-bar-height) + var(--scroll-nav-top-gap) + 8px);
+  --scroll-nav-hide-distance: calc(var(--scroll-nav-bar-height) + 8px);
   position: absolute;
-  top: var(--scroll-nav-top-gap);
+  top: 0;
   left: 50%;
   width: var(--scroll-nav-float-width);
   height: var(--scroll-nav-bar-height);
   overflow: visible;
-  background: #fff;
-  border: 1px solid rgba(30, 30, 30, 0.12);
+  background: var(--ink);
+  border: 0;
   border-radius: 0;
-  box-shadow: 0 10px 28px rgba(30, 30, 30, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   transform: translate3d(-50%, calc(-1 * var(--scroll-nav-hide-distance)), 0);
@@ -3178,19 +3178,19 @@ button.project-link {
 .scroll-nav-inner .header-cta-group .hero-search-toggle {
   width: 40px;
   height: 40px;
-  color: var(--ink);
+  color: #fff;
 }
 
 .scroll-nav-inner .header-cta-group .hero-search-toggle .hero-search-ico,
 .scroll-nav-search-toggle .hero-search-ico {
   width: 16px;
   height: 16px;
-  background: var(--ink);
+  background: #fff;
 }
 
 .scroll-nav-inner .hero-search-toggle:focus-visible,
 .scroll-nav-search-toggle:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
@@ -3241,7 +3241,7 @@ button.project-link {
   justify-content: flex-start;
   flex-wrap: nowrap;
   gap: 20px;
-  color: var(--ink);
+  color: #fff;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: normal;
@@ -3251,7 +3251,7 @@ button.project-link {
 .scroll-nav-inner .subpage-nav a {
   height: auto;
   min-height: 32px;
-  color: var(--ink);
+  color: #fff;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: normal;
@@ -3286,7 +3286,7 @@ button.project-link {
   overflow: visible;
   text-align: left;
   pointer-events: auto;
-  color: var(--ink);
+  color: #fff;
 }
 
 .scroll-nav-logo .logo-mark {
@@ -3307,7 +3307,7 @@ button.project-link {
   height: 22px;
   max-height: calc(var(--scroll-nav-bar-height) - 16px);
   object-fit: contain;
-  filter: brightness(0);
+  filter: none;
 }
 
 .scroll-nav-logo .logo-sub {
@@ -3320,7 +3320,7 @@ button.project-link {
   margin: 0;
   padding: 0;
   background: none;
-  color: var(--ink);
+  color: #fff;
   white-space: nowrap;
   overflow: visible;
   font-size: 16px;
@@ -3342,7 +3342,7 @@ button.project-link {
   flex-shrink: 0;
   width: 1px;
   height: 0.85em;
-  background: rgba(30, 30, 30, 0.28);
+  background: rgba(255, 255, 255, 0.38);
 }
 
 .scroll-nav-logo,
@@ -4105,7 +4105,7 @@ button.project-link {
 
   .scroll-nav-inner .subpage-nav a:hover,
   .scroll-nav-inner .subpage-nav a:focus-visible {
-    color: var(--red);
+    color: rgba(255, 255, 255, 0.82);
   }
 
   .subpage-nav a:hover::after,
@@ -8732,11 +8732,11 @@ html.has-media-parallax .gd-split figure > img {
   }
 
   .scroll-nav-bar {
-    top: var(--scroll-nav-top-gap);
+    top: 0;
     left: 50%;
     width: calc(100vw - 2 * var(--page-gutter));
     height: var(--scroll-nav-bar-height);
-    --scroll-nav-hide-distance: calc(var(--scroll-nav-bar-height) + var(--scroll-nav-top-gap) + 8px);
+    --scroll-nav-hide-distance: calc(var(--scroll-nav-bar-height) + 8px);
   }
 
   .scroll-nav-inner {
@@ -8773,7 +8773,7 @@ html.has-media-parallax .gd-split figure > img {
   .scroll-nav-logo .logo-sub {
     display: flex;
     gap: 8px;
-    color: var(--ink);
+    color: #fff;
     font-size: 16px;
     font-weight: 500;
     letter-spacing: normal;
@@ -8783,19 +8783,19 @@ html.has-media-parallax .gd-split figure > img {
 
   .scroll-nav-logo .logo-sub::before {
     height: 0.85em;
-    background: rgba(30, 30, 30, 0.28);
+    background: rgba(255, 255, 255, 0.38);
   }
 
   .scroll-nav-menu-toggle {
     display: block;
     margin: 0;
-    color: var(--ink);
+    color: #fff;
   }
 
   .scroll-nav-search-toggle {
     display: inline-flex;
     margin: 0;
-    color: var(--ink);
+    color: #fff;
   }
 
   .mobile-search-toggle {
@@ -11577,7 +11577,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 }
 
 .scroll-nav-shell .scroll-nav-menu-toggle {
-  color: var(--ink);
+  color: #fff;
 }
 
 @media (max-width: 1024px) {
@@ -11593,11 +11593,11 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--ink);
+    color: #fff;
   }
 
   .scroll-nav-shell .scroll-nav-search-toggle .hero-search-ico {
-    background: var(--ink);
+    background: #fff;
   }
 }
 
@@ -12069,11 +12069,11 @@ body.search-overlay-open {
 
 @media (max-width: 1024px) {
   html {
-    scroll-padding-top: calc(var(--scroll-nav-bar-height) + var(--scroll-nav-top-gap) + 12px);
+    scroll-padding-top: calc(var(--scroll-nav-bar-height) + 12px);
   }
 
   html:has(body.home-page) {
-    scroll-padding-top: calc(var(--scroll-nav-bar-height) + var(--scroll-nav-top-gap) + 12px);
+    scroll-padding-top: calc(var(--scroll-nav-bar-height) + 12px);
   }
 
   .home-page .trio,
@@ -12081,7 +12081,7 @@ body.search-overlay-open {
   .home-page .contact-steps-section,
   .home-page .about-teaser,
   .home-page .home-cta {
-    scroll-margin-top: calc(var(--scroll-nav-bar-height) + var(--scroll-nav-top-gap) + 12px);
+    scroll-margin-top: calc(var(--scroll-nav-bar-height) + 12px);
   }
 
   .home-page .picked-grid {
@@ -12609,7 +12609,7 @@ a.about-teaser-career p {
 }
 
 html:has(body.home-page) {
-  scroll-padding-top: calc(var(--scroll-nav-bar-height) + var(--scroll-nav-top-gap) + 12px);
+  scroll-padding-top: calc(var(--scroll-nav-bar-height) + 12px);
 }
 
 .home-page .trio,
@@ -12617,7 +12617,7 @@ html:has(body.home-page) {
 .home-page .contact-steps-section,
 .home-page .about-teaser,
 .home-page .home-cta {
-  scroll-margin-top: calc(var(--scroll-nav-bar-height) + var(--scroll-nav-top-gap) + 12px);
+  scroll-margin-top: calc(var(--scroll-nav-bar-height) + 12px);
 }
 
 /* Vybrané realizace: lower photos */
