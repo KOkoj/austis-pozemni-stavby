@@ -10815,7 +10815,6 @@ html.as-enter-out .mobile-hero {
   text-wrap: wrap;
 }
 
-.austis-home .hero-copy-lead,
 .austis-page .hero-copy-lead,
 .flow-subpage .hero-copy-lead {
   position: static;
@@ -10830,6 +10829,22 @@ html.as-enter-out .mobile-hero {
   font-weight: 300;
   line-height: 1.45;
   letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
+.austis-home .hero-copy-lead {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  max-width: 34em;
+  max-height: none;
+  color: #3d3e42;
+  font-size: min(20px, calc(20px / var(--scale)));
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
   text-wrap: pretty;
 }
 
@@ -11253,6 +11268,12 @@ html.as-enter-out .mobile-hero {
     max-width: 32em;
     color: #56575b;
     font-size: 16px;
+  }
+
+  .austis-home .mobile-hero-panel .hero-copy-lead {
+    color: #3d3e42;
+    font-weight: 400;
+    line-height: 1.55;
   }
 
   .austis-home .mobile-hero-actions,
@@ -12141,6 +12162,9 @@ body.mobile-menu-open .back-to-top {
   left: auto;
   right: auto;
   bottom: auto;
+  color: #3d3e42;
+  font-weight: 400;
+  line-height: 1.55;
 }
 
 @media (min-width: 1025px) {
@@ -12168,11 +12192,11 @@ body.mobile-menu-open .back-to-top {
   .austis-home .hero-copy-lead,
   .austis-home .hero-copy-main .hero-copy-lead {
     margin: 0;
-    max-width: 55ch;
-    color: var(--muted);
-    font-size: 16px;
+    max-width: 50ch;
+    color: #3d3e42;
+    font-size: 17px;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.6;
     letter-spacing: 0;
     text-wrap: pretty;
   }
@@ -12264,10 +12288,10 @@ body.mobile-menu-open .back-to-top {
   .austis-home .mobile-hero-panel .hero-copy-lead {
     margin: 0;
     max-width: none;
-    color: #46474a;
+    color: #3d3e42;
     font-size: 16px;
     font-weight: 400;
-    line-height: 1.45;
+    line-height: 1.55;
   }
 
   .austis-home .mobile-hero-panel .hero-copy-main .mobile-hero-title {
