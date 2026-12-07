@@ -13255,9 +13255,9 @@ p, li, dd { text-wrap: pretty; }
 .home-page #spoluprace .contact-steps::before {
   content: "";
   position: absolute;
-  left: 52px;
-  top: 36px;
-  bottom: 36px;
+  left: 60px;
+  top: 40px;
+  bottom: 40px;
   width: 1px;
   background: var(--ink);
   opacity: 0.5;
@@ -13267,31 +13267,54 @@ p, li, dd { text-wrap: pretty; }
 .home-page #spoluprace .contact-steps li:first-child,
 .home-page #spoluprace .contact-steps li:nth-child(odd),
 .home-page #spoluprace .contact-steps li:nth-child(n + 2),
-.home-page #spoluprace .contact-steps li:nth-child(n + 3) {
+.home-page #spoluprace .contact-steps li:nth-child(n + 3),
+.home-page #spoluprace .contact-steps li:last-child {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 8px 20px;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 8px 16px;
   align-items: start;
-  padding: 28px 36px 28px 20px;
-  border: 0;
+  margin: 0;
+  padding: 28px 36px !important;
+  border: 0 !important;
   background: #fff;
+}
+
+.home-page #spoluprace .contact-step-icon {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.home-page #spoluprace .contact-step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0 0 10px;
 }
 
 .home-page #spoluprace .contact-step-num {
-  position: relative;
-  z-index: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--ink);
-  paint-order: stroke fill;
-  font-size: 44px;
+  position: static;
+  z-index: auto;
+  display: block;
+  margin: 0;
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+  font-size: 17px;
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: normal;
   line-height: 1;
-  background: #fff;
+  background: transparent;
 }
 
 .home-page #spoluprace .contact-steps h3 {
-  margin: 6px 0 10px;
+  margin: 0;
   color: var(--ink);
   font-size: 24px !important;
   font-weight: 500 !important;
@@ -13427,17 +13450,14 @@ p, li, dd { text-wrap: pretty; }
   .home-page #spoluprace .contact-steps li:first-child,
   .home-page #spoluprace .contact-steps li:nth-child(odd),
   .home-page #spoluprace .contact-steps li:nth-child(n + 2),
-  .home-page #spoluprace .contact-steps li:nth-child(n + 3) {
-    grid-template-columns: 72px minmax(0, 1fr);
-    padding: 22px 20px;
+  .home-page #spoluprace .contact-steps li:nth-child(n + 3),
+  .home-page #spoluprace .contact-steps li:last-child {
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding: 22px 20px !important;
   }
 
   .home-page #spoluprace .contact-steps::before {
     left: 44px;
-  }
-
-  .home-page #spoluprace .contact-step-num {
-    font-size: 36px;
   }
 
   .home-page #spoluprace .contact-steps p,
