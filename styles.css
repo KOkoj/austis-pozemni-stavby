@@ -92,7 +92,7 @@
     calc(var(--scroll-nav-content-right) - var(--scroll-nav-logo-left))
   );
   --scroll-nav-logo-gap: calc(16px * var(--scale));
-  --scroll-nav-logo-slot: calc(292px * var(--scale));
+  --scroll-nav-logo-slot: calc(320px * var(--scale));
   --scroll-nav-bar-left: calc(var(--scroll-nav-logo-left) + var(--scroll-nav-logo-slot));
   --scroll-nav-bar-width: calc(var(--scroll-nav-content-width) - var(--scroll-nav-logo-slot));
   --subpage-logo-overhang: calc(var(--header-offset) + 122px - (var(--nav-bar-offset) + var(--scroll-nav-bar-height)));
@@ -3175,13 +3175,17 @@ button.project-link {
   margin-top: 0;
   height: auto;
   align-self: center;
-  justify-content: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: calc(16px * var(--scale));
 }
 
 .scroll-nav-inner .subpage-nav a {
   height: auto;
   min-height: calc(32px * var(--scale));
   font-size: calc(16px * var(--scale));
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .scroll-nav-inner .subpage-nav a::after {
@@ -3248,6 +3252,16 @@ button.project-link {
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: none;
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --scroll-nav-logo-slot: calc(180px * var(--scale));
+  }
+
+  .scroll-nav-logo .logo-sub {
+    display: none;
+  }
 }
 
 .scroll-nav-logo .logo-sub::before {
@@ -9776,7 +9790,7 @@ img[src*="placeholder-blueprint.svg"],
 .about-prose p,
 .about-teaser p,
 .austis-cta p,
-.realizace-body p:not(.realizace-meta) {
+.realizace-body p:not(.realizace-meta):not(.photo-credit) {
   margin: 0 0 16px;
   color: #46474a;
   font-size: 20px;
@@ -9965,7 +9979,7 @@ img[src*="placeholder-blueprint.svg"],
   padding: 28px 32px 32px;
 }
 
-.picked-body p:not(.picked-status) {
+.picked-body p:not(.picked-status):not(.photo-credit) {
   margin: 0 0 16px;
   color: #46474a;
   font-size: 16px;
@@ -12558,8 +12572,8 @@ footer small {
 .sv-type::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.25))}
 .sv-type *{color:#fff!important}
 .sv-type-1{background-image:url(assets/photos/bd-hluckova-1.webp)}
-.sv-type-2{background-image:url(assets/photos/oc-novodvorska-1.webp)}
-.sv-type-3{background-image:url(assets/photos/jahodarna-vranany-2.webp)}
+.sv-type-2{background-image:url(assets/photos/oc-novodvorska-2.webp)}
+.sv-type-3{background-image:url(assets/photos/jahodarna-vranany-3.webp)}
 .sv-type-4{background-image:url(assets/photos/botanicka-zahrada-3.webp)}
 .sv-type-5{background-image:url(assets/photos/retail-park-pribram-1.webp)}
 
@@ -12689,7 +12703,30 @@ main .faq-more{margin-top:12px!important}
 .inquiry-form-row .inquiry-field:has(#typ-realizace) { grid-column: 1 / -1; }
 
 /* Realizace: portrétní fotka OC Novodvorská ukáže průčelí s nápisem */
-.realizace-media img[src*="oc-novodvorska-1"] { object-position: 50% 12%; }
+.realizace-media img[src*="oc-novodvorska-2"] { object-position: 50% 18%; }
+.sv-type-2 { background-position: 50% 18%; }
+.sv-type-3 { background-position: 32% 50%; }
+.realizace-media img[src*="bd-u-vinice-2"] { object-position: 42% 55%; }
+.realizace-media img[src*="jahodarna-vranany-3"],
+.picked-media img[src*="jahodarna-vranany-3"] { object-position: 32% 50%; }
+.realizace-media img[src*="bd-prodlouzena-1"] { object-position: 38% 42%; }
+.realizace-media img[src*="seibertovy-vyhledy-3"] { object-position: 55% 40%; }
+
+.photo-credit {
+  margin: 4px 0 0;
+  color: #76777a;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.realizace-body .photo-credit {
+  flex: 0 0 auto;
+}
+
+.picked-body .photo-credit {
+  margin: 0 0 12px;
+}
 
 /* Typografie: vyvážené nadpisy, odstavce bez sirotků */
 h1, h2, h3 { text-wrap: balance; }
