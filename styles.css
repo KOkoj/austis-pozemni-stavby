@@ -10849,8 +10849,8 @@ html.as-enter-out .mobile-hero {
 .austis-home .hero-copy-eyebrow {
   margin: 0;
   color: var(--ink);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.2;
   text-transform: none;
@@ -11197,8 +11197,8 @@ html.as-enter-out .mobile-hero {
   .austis-home .mobile-hero-panel .hero-copy-eyebrow {
     margin: 0;
     color: var(--ink);
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 400;
     letter-spacing: 0.01em;
     line-height: 1.2;
     text-transform: none;
