@@ -13255,9 +13255,9 @@ p, li, dd { text-wrap: pretty; }
 .home-page #spoluprace .contact-steps::before {
   content: "";
   position: absolute;
-  left: 60px;
-  top: 40px;
-  bottom: 40px;
+  left: 64px;
+  top: 36px;
+  bottom: 36px;
   width: 1px;
   background: var(--ink);
   opacity: 0.5;
@@ -13270,8 +13270,8 @@ p, li, dd { text-wrap: pretty; }
 .home-page #spoluprace .contact-steps li:nth-child(n + 3),
 .home-page #spoluprace .contact-steps li:last-child {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 8px 16px;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px 20px;
   align-items: start;
   margin: 0;
   padding: 28px 36px !important;
@@ -13279,46 +13279,32 @@ p, li, dd { text-wrap: pretty; }
   background: #fff;
 }
 
-.home-page #spoluprace .contact-step-icon {
+.home-page #spoluprace .contact-step-num {
   position: relative;
   z-index: 1;
   display: block;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  background: #fff;
-  flex-shrink: 0;
-}
-
-.home-page #spoluprace .contact-step-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  margin: 0 0 10px;
-}
-
-.home-page #spoluprace .contact-step-num {
-  position: static;
-  z-index: auto;
-  display: block;
+  width: 56px;
   margin: 0;
-  color: var(--ink);
+  padding: 4px 0;
+  background: #fff;
+  color: #1e1e1e;
   -webkit-text-stroke: 0;
   paint-order: normal;
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 40px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   letter-spacing: normal;
   line-height: 1;
-  background: transparent;
+  text-align: center;
 }
 
 .home-page #spoluprace .contact-steps h3 {
-  margin: 0;
+  margin: 4px 0 10px;
   color: var(--ink);
   font-size: 24px !important;
   font-weight: 500 !important;
-  line-height: 1.25 !important;
+  line-height: 1 !important;
 }
 
 .home-page #spoluprace .contact-steps p {
@@ -13452,12 +13438,12 @@ p, li, dd { text-wrap: pretty; }
   .home-page #spoluprace .contact-steps li:nth-child(n + 2),
   .home-page #spoluprace .contact-steps li:nth-child(n + 3),
   .home-page #spoluprace .contact-steps li:last-child {
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr);
     padding: 22px 20px !important;
   }
 
   .home-page #spoluprace .contact-steps::before {
-    left: 44px;
+    left: 48px;
   }
 
   .home-page #spoluprace .contact-steps p,
