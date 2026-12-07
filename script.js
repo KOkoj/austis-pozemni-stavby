@@ -218,21 +218,21 @@
       timeline: "2024 – 2025",
       status: null,
       detailHref: "projekty.html#seibert",
-      leftImg: "assets/photos/seibertovy-vyhledy-2.webp",
-      rightImg: "assets/photos/seibertovy-vyhledy-2.webp",
+      leftImg: "assets/photos/seibertovy-vyhledy-3.webp",
+      rightImg: "assets/photos/seibertovy-vyhledy-3.webp",
       rightAlt: "Chata Seibert",
     },
     {
-      title: "Vraňany Farma Hanč",
+      title: "Jahodárna Vraňany",
       type: "Zemědělský areál",
       description: "Výstavba provozních objektů a zázemí farmy.",
       location: "Vraňany",
       timeline: "2023 – 2024",
       status: null,
       detailHref: "projekty.html#vranany",
-      leftImg: "assets/photos/jahodarna-vranany-2.webp",
-      rightImg: "assets/photos/jahodarna-vranany-2.webp",
-      rightAlt: "Vraňany Farma Hanč",
+      leftImg: "assets/photos/jahodarna-vranany-3.webp",
+      rightImg: "assets/photos/jahodarna-vranany-3.webp",
+      rightAlt: "Jahodárna Vraňany",
     },
     {
       title: "Rodinný dům Roztoky",
@@ -254,8 +254,8 @@
       timeline: "2025 – 2026",
       status: "Probíhá",
       detailHref: "projekty.html#novodvorska",
-      leftImg: "assets/photos/oc-novodvorska-1.webp",
-      rightImg: "assets/photos/oc-novodvorska-1.webp",
+      leftImg: "assets/photos/oc-novodvorska-2.webp",
+      rightImg: "assets/photos/oc-novodvorska-2.webp",
       rightAlt: "OC Novodvorská Plaza",
     },
   ];
@@ -1202,6 +1202,7 @@
             return parsed.map((shot) => ({
               src: shot.src || shot.full || "",
               alt: shot.alt || "",
+              caption: shot.caption || shot.alt || "",
               w: Number(shot.w) || 0,
               h: Number(shot.h) || 0,
               viz: Boolean(shot.viz),
@@ -1232,7 +1233,7 @@
 
       imgEl.setAttribute("src", shot.src);
       imgEl.setAttribute("alt", shot.alt);
-      captionEl.textContent = shot.alt;
+      captionEl.textContent = shot.caption || shot.alt;
       if (vizEl) vizEl.hidden = !shot.viz;
       counterEl.textContent = `${currentIndex + 1} / ${currentShots.length}`;
       imgEl.style.setProperty("--native-w", shot.w ? `${shot.w}px` : "100%");
@@ -1367,7 +1368,7 @@
 
   const siteSearchIndex = [
     { title: "Domov", hint: "Generální dodávky novostaveb a rekonstrukcí", href: "index.html", keywords: "domov domu homepage uvod novostavby rekonstrukce" },
-    { title: "Služby", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html", keywords: "sluzby dodavka rekonstrukce" },
+    { title: "Realizace staveb", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html", keywords: "sluzby realizace staveb dodavka rekonstrukce" },
     { title: "Generální dodávka", hint: "Novostavby a rekonstrukce", href: "sluzby.html#generalni-dodavka", keywords: "generalni dodavka smlouva" },
     { title: "Pozemní stavby", hint: "Novostavby a rekonstrukce", href: "sluzby.html#pozemni-stavby", keywords: "novostavba pozemni rekonstrukce" },
     { title: "Realizace", hint: "Dokončené i právě realizované stavby", href: "projekty.html", keywords: "realizace reference seibert vranany liberec botanicka roztoky prodlouzena" },
@@ -1385,7 +1386,7 @@
     { title: "T-Mobile úpravy venkovních ploch", hint: "Praha 4", href: "projekty.html#tmobile-plochy", keywords: "tmobile plochy" },
     { title: "OC Novodvorská Plaza", hint: "Rekonstrukce obchodního centra", href: "projekty.html#novodvorska", keywords: "novodvorska plaza oc praha" },
     { title: "OC Olympia Teplice", hint: "Teplice", href: "projekty.html#olympia-teplice", keywords: "olympia teplice" },
-    { title: "Vraňany Farma Hanč", hint: "Polyfunkční objekt s prodejnou a kavárnou", href: "projekty.html#vranany", keywords: "vranany farma hanc jahodarna" },
+    { title: "Jahodárna Vraňany", hint: "Polyfunkční objekt s prodejnou a kavárnou", href: "projekty.html#vranany", keywords: "vranany farma hanc jahodarna" },
     { title: "Jižní vstup do Botanické zahrady", hint: "Praha 7", href: "projekty.html#botanicka", keywords: "botanicka zahrada vstup" },
     { title: "Bytový dům U Vinice", hint: "Praha 7", href: "projekty.html#vinice", keywords: "vinice bytovy dum" },
     { title: "T-Mobile opravy střechy a teras", hint: "Praha 4", href: "projekty.html#tmobile-opravy", keywords: "tmobile opravy strecha" },
@@ -1401,7 +1402,7 @@
   ].map((item) => ({ ...item, haystack: foldSearchText(`${item.title} ${item.hint} ${item.keywords}`) }));
 
   const searchFavorites = [
-    { title: "Služby", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html" },
+    { title: "Realizace staveb", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html" },
     { title: "Realizace", hint: "Dokončené i probíhající stavby", href: "projekty.html" },
     { title: "O společnosti", hint: "Skupina AUSTIS", href: "o-spolecnosti.html" },
     { title: "Kontakt", hint: "zakazky@austis.cz", href: "kontakt.html" },
@@ -1565,7 +1566,7 @@
 
       if (!items.length) {
         list.innerHTML =
-          '<div class="hero-search-empty"><strong>Nic nenalezeno</strong><span>Zkuste jiné slovo — třeba liberec, služby nebo poptávka.</span></div>';
+          '<div class="hero-search-empty"><strong>Nic nenalezeno</strong><span>Zkuste jiné slovo, třeba liberec, realizace nebo poptávka.</span></div>';
         input.removeAttribute("aria-activedescendant");
         return;
       }
