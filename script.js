@@ -407,7 +407,7 @@
     } catch (e) {}
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const skipHeroChoreo = !isHome || hasPlayedHero || prefersReducedMotion;
+    const skipHeroChoreo = !isHome || prefersReducedMotion;
     if (isHome && !prefersReducedMotion) {
       try {
         window.sessionStorage.setItem(SESSION_KEY, "1");
@@ -476,17 +476,9 @@
     }
 
     async function waitForHeroAssets() {
-      // Hard reloads render the settled hero from CSS via html.hero-precommit
-      // (set synchronously before first paint). Page-to-page navigations play.
       if (skipHeroChoreo) {
         return;
       }
-
-      // Paint the still as soon as possible; do not wait for window load or video.
-      await Promise.all([
-        whenFontsReady(),
-        ...heroPairs.map(({ still }) => whenImageReady(still)),
-      ]);
 
       await nextPaint();
     }
@@ -529,7 +521,13 @@
           }
 
           const duration = staticChoreoDuration;
-          still.classList.add("is-active");
+          const showStill = () => still.classList.add("is-active");
+          if (still.complete && still.naturalWidth > 0) {
+            showStill();
+          } else {
+            still.addEventListener("load", showStill, { once: true });
+            still.addEventListener("error", showStill, { once: true });
+          }
           primeHeroChoreo(section, duration);
 
           let startedAt = null;
@@ -718,9 +716,7 @@
           return;
         }
 
-        // Reveal UI immediately on the still; video starts when buffered enough.
         section.classList.add("hero-is-ready");
-        still.classList.add("is-active");
         void starters[index]?.();
       });
 

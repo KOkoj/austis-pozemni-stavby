@@ -101,6 +101,9 @@
       })();
     </script>
     <style>
+      html:not(.hero-precommit) body.home-page {
+        background: #151515;
+      }
       html.as-enter {
         background: #ffffff !important;
       }
@@ -149,11 +152,7 @@
           try {
             reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           } catch (e) {}
-          var played = false;
-          try {
-            played = window.sessionStorage.getItem("aps-hero-played") === "1";
-          } catch (e) {}
-          if (reduce || played) {
+          if (reduce) {
             document.documentElement.classList.add("hero-precommit");
           }
         } catch (e) {}
@@ -180,7 +179,7 @@
       })();
     </script>
     <link rel="preload" as="image" href="assets/photos/agrotechnology-park-liberec-4.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=20261207e" />
+    <link rel="stylesheet" href="styles.css?v=20261207f" />
     <link rel="stylesheet" href="lenis.css?v=1.3.26" />
   </head>
   <body
@@ -484,6 +483,6 @@
       </footer>
     </main>
     <script src="lenis.min.js?v=1.3.26"></script>
-    <script src="script.js?v=20261207e"></script>
+    <script src="script.js?v=20261207f"></script>
   </body>
 </html>
