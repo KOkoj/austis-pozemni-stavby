@@ -11996,6 +11996,30 @@ body.search-overlay-open {
     scroll-padding-top: calc(var(--mobile-header-bar, 68px) + 16px);
   }
 
+  html:has(body.home-page) {
+    scroll-padding-top: calc(var(--mobile-header-bar, 68px) + 16px);
+  }
+
+  .home-page .trio,
+  .home-page .picked-section,
+  .home-page .contact-steps-section,
+  .home-page .about-teaser,
+  .home-page .home-cta {
+    scroll-margin-top: calc(var(--mobile-header-bar, 68px) + 16px);
+  }
+
+  .home-page .picked-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .picked-card.is-featured .picked-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-page #spoluprace .contact-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .flow-subpage .subpage-site > .flow-first,
   .inquiry-section,
   .contact-detail,
@@ -12051,6 +12075,20 @@ body.search-overlay-open {
   .inquiry-section,
   .contact-detail {
     scroll-margin-top: calc(var(--mobile-header-bar, 68px) + 16px);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page #spoluprace .contact-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page #spoluprace .contact-steps li {
+    border-left: 0;
+  }
+
+  .home-page #spoluprace .contact-steps li:nth-child(n + 2) {
+    border-top: 1px solid rgba(30, 30, 30, 0.12);
   }
 }
 
@@ -12406,66 +12444,83 @@ html.has-media-parallax .realizace-media > img {
   margin-top: 32px;
 }
 
-/* Jak probíhá spolupráce: background line icons */
-#spoluprace .contact-steps li {
-  position: relative;
-  overflow: hidden;
+.home-page .picked-card.is-featured {
+  grid-column: 1 / -1;
 }
-#spoluprace .contact-steps li > * {
-  position: relative;
-  z-index: 1;
+
+.home-page .picked-card.is-featured .picked-media {
+  aspect-ratio: 16 / 9;
 }
-#spoluprace .contact-steps li::after {
-  content: "";
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  width: 180px;
-  height: 180px;
-  background: center / contain no-repeat;
-  opacity: 0.14;
-  pointer-events: none;
-}
-#spoluprace .contact-steps li:nth-child(1)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231e1e1e' stroke-width='0.6' stroke-linejoin='round'%3E%3Cpath d='M6 8h26v18H16l-6 6v-6H6z'/%3E%3Cpath d='M32 16h10v18h-4v6l-6-6H20v-6'/%3E%3C/svg%3E");
-}
-#spoluprace .contact-steps li:nth-child(2)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231e1e1e' stroke-width='0.6' stroke-linejoin='round'%3E%3Cpath d='M8 6h32v36H8z'/%3E%3Cpath d='M8 18h32M8 30h32M20 6v36M30 18v24'/%3E%3C/svg%3E");
-}
-#spoluprace .contact-steps li:nth-child(3)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231e1e1e' stroke-width='0.6' stroke-linejoin='round'%3E%3Cpath d='M14 42V10M20 42V10M14 10l3-4 3 4M10 42h14'/%3E%3Cpath d='M14 14l20 0 6 0M14 10h26v4'/%3E%3Cpath d='M36 14v10M33 24h6v4h-6z'/%3E%3Cpath d='M14 18l6 6M20 18l-6 6M14 28l6 6M20 28l-6 6'/%3E%3C/svg%3E");
-}
-#spoluprace .contact-steps li:nth-child(4)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231e1e1e' stroke-width='0.6' stroke-linejoin='round'%3E%3Cpath d='M6 22L24 8l18 14'/%3E%3Cpath d='M10 19v23h28V19'/%3E%3Cpath d='M20 42V30h8v12'/%3E%3C/svg%3E");
-}
-@media (max-width: 1024px) {
-  #spoluprace .contact-steps li::after {
-    width: 130px;
-    height: 130px;
+
+@media (min-width: 641px) {
+  .home-page #spoluprace .contact-steps {
+    grid-template-columns: 1fr 1fr;
   }
-}
-/* Spoluprace icons: bleed off the corner */
-#spoluprace .contact-steps li::after {
-  right: -48px;
-  bottom: -48px;
-}
-@media (max-width: 1024px) {
-  #spoluprace .contact-steps li::after {
-    right: -34px;
-    bottom: -34px;
+
+  .home-page #spoluprace .contact-steps li:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .home-page #spoluprace .contact-steps li:nth-child(n + 3) {
+    border-top: 1px solid rgba(30, 30, 30, 0.12);
   }
 }
 
-/* Spoluprace icons 2 + 3 replaced */
-#spoluprace .contact-steps li:nth-child(2)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231e1e1e' stroke-width='0.6' stroke-linejoin='round'%3E%3Cpath d='M6 42V10l32 32z'/%3E%3Cpath d='M12 36V24l12 12z'/%3E%3Cpath d='M30 6l6 6-14 14-8 2 2-8z'/%3E%3Cpath d='M27 9l6 6'/%3E%3C/svg%3E");
+@media (min-width: 1025px) {
+  .home-page .picked-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-page .picked-card.is-featured .picked-media {
+    aspect-ratio: 2.2 / 1;
+  }
 }
-#spoluprace .contact-steps li:nth-child(3)::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231e1e1e' stroke-width='0.6' stroke-linejoin='round'%3E%3Cpath d='M8 32a16 16 0 0 1 32 0'/%3E%3Cpath d='M4 32h40v5H4z'/%3E%3Cpath d='M20 17v-5h8v5M24 12v20M14 22v10M34 22v10'/%3E%3C/svg%3E");
+
+.picked-all-link {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
 }
-/* Spoluprace icons: quieter */
-#spoluprace .contact-steps li::after {
-  opacity: 0.08;
+
+.picked-all-link:hover,
+.picked-all-link:focus-visible {
+  color: var(--red);
+}
+
+a.about-teaser-career {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+}
+
+a.about-teaser-career p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.home-page .home-cta {
+  display: block;
+}
+
+html:has(body.home-page) {
+  scroll-padding-top: calc(var(--scroll-nav-bar-height) + 16px);
+}
+
+.home-page .trio,
+.home-page .picked-section,
+.home-page .contact-steps-section,
+.home-page .about-teaser,
+.home-page .home-cta {
+  scroll-margin-top: calc(var(--scroll-nav-bar-height) + 16px);
 }
 
 /* Vybrané realizace: lower photos */
