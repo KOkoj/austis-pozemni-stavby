@@ -10808,7 +10808,7 @@ html.as-enter-out .mobile-hero {
   margin: 0;
   max-width: none;
   color: var(--ink);
-  font-size: 52px;
+  font-size: 44px;
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -10844,7 +10844,7 @@ html.as-enter-out .mobile-hero {
 
   .austis-home .hero-copy h1,
   .austis-home .hero-copy h1:has(.hero-title-brand) {
-    font-size: clamp(38px, 3.4vw, 48px);
+    font-size: clamp(32px, 2.9vw, 41px);
   }
 }
 
@@ -11139,7 +11139,7 @@ html.as-enter-out .mobile-hero {
   .austis-home .mobile-hero-panel .mobile-hero-title {
     text-transform: none;
     letter-spacing: -0.02em;
-    font-size: clamp(32px, 8.2vw, 42px);
+    font-size: clamp(28px, 7vw, 36px);
     font-weight: 500;
     line-height: 1.08;
     color: var(--ink);
@@ -11241,7 +11241,7 @@ html.as-enter-out .mobile-hero {
 
   .austis-home .mobile-hero-panel .hero-copy-main .mobile-hero-title {
     margin: 0;
-    font-size: clamp(32px, 8.2vw, 42px);
+    font-size: clamp(28px, 7vw, 36px);
     line-height: 1.08;
     letter-spacing: -0.02em;
     max-width: 14em;
@@ -12147,7 +12147,7 @@ body.mobile-menu-open .back-to-top {
   .austis-home .hero-copy-main {
     display: grid;
     grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr);
-    column-gap: clamp(28px, 3.2vw, 56px);
+    column-gap: clamp(40px, 4.8vw, 80px);
     align-items: last baseline;
     justify-content: flex-start;
     overflow: visible;
@@ -12168,7 +12168,7 @@ body.mobile-menu-open .back-to-top {
   .austis-home .hero-copy-lead,
   .austis-home .hero-copy-main .hero-copy-lead {
     margin: 0;
-    max-width: 45ch;
+    max-width: 55ch;
     color: var(--muted);
     font-size: 16px;
     font-weight: 400;
