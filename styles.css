@@ -79,7 +79,7 @@
   --bleed-width: max(1440px, calc(100vw / var(--scale)));
   --bleed-left: calc((1440px - var(--bleed-width)) / 2);
   --scroll-nav-top-gap: 0px;
-  --scroll-nav-bar-height: 56px;
+  --scroll-nav-bar-height: 60px;
   --scroll-nav-float-width: min(
     calc(100vw - 2 * var(--page-gutter)),
     calc(var(--content-width) * var(--scale))
@@ -3152,26 +3152,24 @@ button.project-link {
 
 .scroll-nav-inner {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   width: 100%;
   height: 100%;
   margin: 0;
-  padding: 0 10px 0 28px;
+  padding: 0 8px 0 24px;
   background: transparent;
 }
 
 .scroll-nav-inner .subpage-header {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  align-items: center;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
+  display: contents;
 }
 
 .scroll-nav-inner .header-cta-group {
+  grid-column: 3;
+  justify-self: end;
   gap: 8px;
 }
 
@@ -3203,10 +3201,10 @@ button.project-link {
   align-self: center;
   width: auto;
   min-width: 0;
-  height: 40px;
-  padding: 0 18px;
-  font-size: 16px;
-  font-weight: 500;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 18px;
+  font-weight: 400;
   letter-spacing: 0.01em;
   box-shadow: none;
   outline: none;
@@ -3235,15 +3233,17 @@ button.project-link {
 }
 
 .scroll-nav-inner .subpage-nav {
+  grid-column: 2;
+  justify-self: center;
   margin-top: 0;
   height: auto;
   align-self: center;
-  justify-content: flex-start;
+  justify-content: center;
   flex-wrap: nowrap;
-  gap: 20px;
+  gap: 24px;
   color: #fff;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 400;
   letter-spacing: normal;
   text-transform: none;
 }
@@ -3252,8 +3252,8 @@ button.project-link {
   height: auto;
   min-height: 32px;
   color: #fff;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 400;
   letter-spacing: normal;
   text-transform: none;
   flex-shrink: 0;
@@ -3274,6 +3274,8 @@ button.project-link {
   top: auto;
   left: auto;
   z-index: 2;
+  grid-column: 1;
+  justify-self: start;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -3281,9 +3283,9 @@ button.project-link {
   flex-shrink: 0;
   gap: 12px;
   width: max-content;
-  max-width: none;
+  max-width: 100%;
   height: 100%;
-  overflow: visible;
+  overflow: hidden;
   text-align: left;
   pointer-events: auto;
   color: #fff;
@@ -3304,7 +3306,7 @@ button.project-link {
   left: auto;
   top: auto;
   width: auto;
-  height: 22px;
+  height: 26px;
   max-height: calc(var(--scroll-nav-bar-height) - 16px);
   object-fit: contain;
   filter: none;
@@ -3323,17 +3325,11 @@ button.project-link {
   color: #fff;
   white-space: nowrap;
   overflow: visible;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
-}
-
-@media (max-width: 1280px) {
-  .scroll-nav-logo .logo-sub {
-    display: none;
-  }
 }
 
 .scroll-nav-logo .logo-sub::before {
@@ -8742,32 +8738,33 @@ html.has-media-parallax .gd-split figure > img {
   .scroll-nav-inner {
     width: 100%;
     margin: 0;
-    padding: 0 8px 0 16px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 2px;
+    padding: 0 6px 0 16px;
+    gap: 8px;
   }
 
-  .scroll-nav-inner .subpage-header {
-    display: none;
+  .scroll-nav-inner .subpage-nav {
+    gap: 12px;
+    font-size: 16px;
+  }
+
+  .scroll-nav-inner .subpage-nav a {
+    font-size: 16px;
   }
 
   .scroll-nav-logo {
     position: relative;
     top: auto;
     left: auto;
-    margin-right: auto;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
     gap: 8px;
-    max-width: calc(100% - 96px);
+    max-width: 100%;
   }
 
   .scroll-nav-logo .logo-img {
-    height: 18px;
-    max-height: 20px;
+    height: 24px;
+    max-height: 26px;
   }
 
   .scroll-nav-logo .logo-sub {
@@ -8775,7 +8772,7 @@ html.has-media-parallax .gd-split figure > img {
     gap: 8px;
     color: #fff;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: normal;
     line-height: 1;
     white-space: nowrap;
@@ -8786,16 +8783,10 @@ html.has-media-parallax .gd-split figure > img {
     background: rgba(255, 255, 255, 0.38);
   }
 
-  .scroll-nav-menu-toggle {
-    display: block;
-    margin: 0;
-    color: #fff;
-  }
-
-  .scroll-nav-search-toggle {
-    display: inline-flex;
-    margin: 0;
-    color: #fff;
+  .scroll-nav-inner .subpage-header .btn {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 16px;
   }
 
   .mobile-search-toggle {
@@ -11584,20 +11575,135 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   .scroll-nav-shell .scroll-nav-bar {
     width: calc(100vw - 32px);
   }
+}
 
-  .scroll-nav-shell .scroll-nav-search-toggle {
-    display: inline-flex;
+@media (max-width: 767px) {
+  .scroll-nav-shell .scroll-nav-bar,
+  .scroll-nav-bar {
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+    transform: translate3d(0, calc(-1 * var(--scroll-nav-hide-distance)), 0);
   }
 
-  .scroll-nav-shell .scroll-nav-menu-toggle.mobile-menu-toggle {
+  .scroll-nav-shell.is-visible .scroll-nav-bar {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .scroll-nav-inner {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
+    grid-template-columns: none;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  .scroll-nav-logo {
+    order: 0;
+    margin-right: auto;
+    margin-left: 16px;
+    max-width: calc(100% - 200px);
+    overflow: visible;
+    flex-shrink: 0;
+  }
+
+  .scroll-nav-logo .logo-img {
+    height: 22px;
+    max-height: 24px;
+  }
+
+  .scroll-nav-logo .logo-sub {
+    display: none;
+  }
+
+  .scroll-nav-search-toggle,
+  .scroll-nav-shell .scroll-nav-search-toggle {
+    display: none;
   }
 
   .scroll-nav-shell .scroll-nav-search-toggle .hero-search-ico {
     background: #fff;
+  }
+
+  .scroll-nav-menu-toggle,
+  .scroll-nav-shell .scroll-nav-menu-toggle.mobile-menu-toggle {
+    display: flex;
+    order: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: #fff;
+    flex-shrink: 0;
+    z-index: 4;
+  }
+
+  .scroll-nav-inner .subpage-header {
+    display: flex;
+    order: 2;
+    flex: 0 0 auto;
+    align-items: stretch;
+    align-self: stretch;
+    width: auto;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    z-index: 1;
+  }
+
+  .scroll-nav-inner .subpage-nav {
+    display: none;
+  }
+
+  .scroll-nav-inner .header-cta-group {
+    display: flex;
+    grid-column: auto;
+    justify-self: auto;
+    align-items: stretch;
+    height: 100%;
+    gap: 0;
+  }
+
+  .scroll-nav-inner .header-cta-group .hero-search-toggle {
+    display: none;
+  }
+
+  .scroll-nav-inner .subpage-header .btn,
+  .scroll-nav-inner .subpage-header .btn-red {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .scroll-nav-inner .subpage-header .btn-red::before,
+  .scroll-nav-inner .subpage-header .btn-red::after {
+    display: none;
+  }
+
+  .scroll-nav-inner .subpage-header .btn-label {
+    transform: none;
+    font-weight: 400;
+  }
+
+  .scroll-nav-inner .subpage-header .btn-red:hover,
+  .scroll-nav-inner .subpage-header .btn-red:focus-visible,
+  .scroll-nav-inner .subpage-header .btn-red:hover .btn-label,
+  .scroll-nav-inner .subpage-header .btn-red:focus-visible .btn-label {
+    transform: none;
   }
 }
 
