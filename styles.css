@@ -6072,8 +6072,8 @@ button.project-link {
 .home-page .hero-copy-main {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding: 40px var(--hero-copy-pad-x, var(--content-pad-x)) 32px;
+  justify-content: space-between;
+  padding: 38px var(--hero-copy-pad-x, var(--content-pad-x)) 32px;
 }
 
 .home-page .hero-copy h1,
@@ -10997,12 +10997,12 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 .austis-page .hero-copy-main {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   height: auto;
   max-height: none;
   min-height: 0;
   overflow: visible;
-  padding: calc(40px / var(--scale)) var(--home-inset-hero) calc(32px / var(--scale));
+  padding: calc(36px / var(--scale)) var(--home-inset-hero);
 }
 
 .austis-home .hero-jump,
@@ -11106,7 +11106,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   right: auto;
   bottom: auto;
   margin: 0;
-  max-width: 64ch;
+  max-width: 100%;
   max-height: none;
   color: #3d3e42;
   font-size: 16px;
@@ -11123,7 +11123,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 @media (min-width: 1025px) and (max-width: 1280px) {
   .austis-home .hero-copy-main,
   .austis-page .hero-copy-main {
-    padding: calc(32px / var(--scale)) var(--home-inset-hero) calc(24px / var(--scale));
+    padding: calc(32px / var(--scale)) var(--home-inset-hero);
   }
 
   .austis-home .hero-copy h1,
@@ -12570,13 +12570,13 @@ body.mobile-menu-open .back-to-top {
 
 @media (min-width: 1025px) {
   .austis-home .hero-copy-main {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr);
+    column-gap: clamp(40px, 4.8vw, 80px);
+    align-items: start;
     justify-content: flex-start;
-    gap: 16px;
     overflow: visible;
-    padding: calc(40px / var(--scale)) var(--home-inset-hero) calc(32px / var(--scale));
+    padding: calc(36px / var(--scale)) var(--home-inset-hero);
   }
 
   .austis-home .hero-copy-title {
@@ -12595,7 +12595,7 @@ body.mobile-menu-open .back-to-top {
   .austis-page .hero-copy-lead,
   .austis-page .hero-copy-main .hero-copy-lead {
     margin: 0;
-    max-width: 64ch;
+    max-width: 100%;
     color: #3d3e42;
     font-size: 16px;
     font-weight: 400;
@@ -12696,7 +12696,7 @@ body.mobile-menu-open .back-to-top {
 
   .austis-home .mobile-hero-panel .hero-copy-lead {
     margin: 0;
-    max-width: 64ch;
+    max-width: none;
     color: #3d3e42;
     font-size: 16px;
     font-weight: 400;
