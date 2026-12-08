@@ -181,6 +181,43 @@
     sections.forEach(({ reveal }) => reveal());
   }
 
+  function initContactStepsReveal() {
+    const lists = Array.from(document.querySelectorAll("#spoluprace .contact-steps"));
+    if (!lists.length) {
+      return;
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function reveal(list) {
+      list.classList.add("is-in-view");
+    }
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      lists.forEach(reveal);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          reveal(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.28,
+        rootMargin: "0px 0px -8% 0px",
+      },
+    );
+
+    lists.forEach((list) => observer.observe(list));
+  }
+
   function initMidpageScrollReveal() {
     const targets = [
       document.querySelector(".artboard .services"),
@@ -2741,6 +2778,7 @@
   prepareNavState();
   revealScrollLines();
   initResponsibilityScrollReveal();
+  initContactStepsReveal();
   initMidpageScrollReveal();
   initScrollNavShell();
   initLightbox();
