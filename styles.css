@@ -6072,8 +6072,8 @@ button.project-link {
 .home-page .hero-copy-main {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 38px var(--hero-copy-pad-x, var(--content-pad-x)) 32px;
+  justify-content: flex-start;
+  padding: 40px var(--hero-copy-pad-x, var(--content-pad-x)) 32px;
 }
 
 .home-page .hero-copy h1,
@@ -10997,12 +10997,12 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 .austis-page .hero-copy-main {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   height: auto;
   max-height: none;
   min-height: 0;
   overflow: visible;
-  padding: calc(36px / var(--scale)) var(--home-inset-hero);
+  padding: calc(40px / var(--scale)) var(--home-inset-hero) calc(32px / var(--scale));
 }
 
 .austis-home .hero-jump,
@@ -11123,7 +11123,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 @media (min-width: 1025px) and (max-width: 1280px) {
   .austis-home .hero-copy-main,
   .austis-page .hero-copy-main {
-    padding: calc(32px / var(--scale)) var(--home-inset-hero);
+    padding: calc(32px / var(--scale)) var(--home-inset-hero) calc(24px / var(--scale));
   }
 
   .austis-home .hero-copy h1,
@@ -12569,10 +12569,10 @@ body.mobile-menu-open .back-to-top {
     display: grid;
     grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr);
     column-gap: clamp(40px, 4.8vw, 80px);
-    align-items: last baseline;
+    align-items: start;
     justify-content: flex-start;
     overflow: visible;
-    padding: calc(36px / var(--scale)) var(--home-inset-hero);
+    padding: calc(40px / var(--scale)) var(--home-inset-hero) calc(32px / var(--scale));
   }
 
   .austis-home .hero-copy-title {
