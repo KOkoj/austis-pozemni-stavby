@@ -852,6 +852,10 @@ html.hero-precommit .hero-is-choreo .hero-side {
   height: 1px;
 }
 
+.home-page .line-hero-image-top {
+  display: none;
+}
+
 .line-hero-left {
   z-index: 2;
   left: var(--content-left);
