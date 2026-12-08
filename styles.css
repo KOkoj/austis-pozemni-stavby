@@ -693,7 +693,6 @@ html.hero-precommit .hero-is-choreo .header .hero-search,
 html.hero-precommit .hero-is-choreo .slide-dots,
 html.hero-precommit .hero-is-choreo .hero-copy-main,
 html.hero-precommit .hero-is-choreo .hero-copy .project-link,
-html.hero-precommit .hero-is-choreo .hero-copy .hero-jump,
 html.hero-precommit .hero-is-choreo .hero-copy h1,
 html.hero-precommit .hero-is-choreo .hero-copy-eyebrow,
 html.hero-precommit .hero-is-choreo .hero-copy-lead,
@@ -706,6 +705,13 @@ html.hero-precommit .hero-is-choreo .hero-signals span {
 
 html.hero-precommit .hero-is-choreo .hero-copy .project-link {
   color: #fff;
+}
+
+html.hero-precommit .hero-is-choreo .hero-jump,
+html.hero-precommit .hero-is-choreo .hero-copy .hero-jump {
+  opacity: 1;
+  transform: none;
+  transition: box-shadow 420ms ease;
 }
 
 html.hero-precommit .hero-is-choreo .hero-side {
@@ -9404,16 +9410,8 @@ html.has-media-parallax .gd-split figure > img {
 
 @media (hover: hover) and (pointer: fine) {
   .hero-jump:hover,
-  .hero-jump:focus-visible,
-  .hero-is-choreo.hero-stage-copy-detail .hero-jump:hover,
-  .hero-is-choreo.hero-stage-copy-detail .hero-jump:focus-visible,
-  html.hero-precommit .hero-is-choreo .hero-copy .hero-jump:hover,
-  html.hero-precommit .hero-is-choreo .hero-copy .hero-jump:focus-visible {
+  .hero-jump:focus-visible {
     transform: translateY(-2px);
-    transition:
-      box-shadow 420ms ease,
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: 0ms;
     box-shadow:
       inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent),
       -10px 8px 28px rgba(0, 0, 0, 0.14);
