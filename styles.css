@@ -66,8 +66,10 @@
   --about-top-base: calc(2769px + var(--responsibility-height-delta));
   --footer-top-base: calc(3219px + var(--responsibility-height-delta));
   --footer-section-height: 596px;
-  --footer-bg: #3c3938;
+  --scroll-nav-bg: var(--ink);
+  --footer-bg: var(--scroll-nav-bg);
   --footer-muted: rgba(255, 255, 255, 0.84);
+  --footer-rule: rgba(255, 255, 255, 0.22);
   --artboard-height: calc(
     3639px + 80px - var(--layout-shift) + var(--responsibility-height-delta)
   );
@@ -2497,7 +2499,7 @@ button.project-link {
   top: 0;
   width: 1px;
   height: var(--footer-section-height);
-  background: rgba(180, 181, 182, 0.5);
+  background: var(--footer-rule);
 }
 
 .artboard .footer-top {
@@ -2505,7 +2507,7 @@ button.project-link {
   top: 361px;
   width: var(--bleed-width);
   height: 1px;
-  background: rgba(180, 181, 182, 0.5);
+  background: var(--footer-rule);
 }
 
 .artboard .footer-right {
@@ -2532,6 +2534,7 @@ button.project-link {
 
 .footer h2 {
   margin: 0 0 29px;
+  color: #fff;
   font-size: 30px;
   font-weight: 500;
   line-height: 38px;
@@ -3220,7 +3223,7 @@ button.project-link {
   width: var(--scroll-nav-float-width);
   height: var(--scroll-nav-bar-height);
   overflow: visible;
-  background: var(--ink);
+  background: var(--scroll-nav-bg);
   border: 0;
   border-radius: 0;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
@@ -4071,7 +4074,7 @@ button.project-link {
   display: block;
   position: absolute;
   z-index: 1;
-  background: rgba(180, 181, 182, 0.5);
+  background: var(--footer-rule);
 }
 
 .subpage-body .footer .footer-right {
@@ -10740,6 +10743,16 @@ img[src*="placeholder-blueprint.svg"],
 
 .subpage-body .footer small a {
   color: inherit;
+}
+
+.subpage-body .footer small a:hover,
+.subpage-body .footer small a:focus-visible {
+  color: #fff;
+}
+
+.footer .logo-img,
+.footer .logo {
+  filter: brightness(0) invert(1);
 }
 
 @media (max-width: 1024px) {
