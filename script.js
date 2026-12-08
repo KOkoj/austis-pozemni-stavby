@@ -1028,6 +1028,7 @@
           const layer = document.createElement("img");
           layer.className = layerClass;
           layer.alt = "";
+          layer.hidden = true;
           layer.setAttribute("aria-hidden", "true");
           layer.decoding = "async";
           frame.appendChild(layer);
@@ -1075,7 +1076,7 @@
 
     function waitForImage(img) {
       return new Promise((resolve) => {
-        if (img.complete) {
+        if (!img.getAttribute("src") || img.complete) {
           resolve();
           return;
         }
@@ -1106,6 +1107,7 @@
         layer.src = slide.src;
       }
 
+      layer.hidden = false;
       await waitForImage(layer);
 
       if (typeof layer.decode === "function" && layer.naturalWidth > 0) {
@@ -2042,6 +2044,7 @@
       lightbox.classList.toggle("is-text", !currentShots.length);
       if (!shot) {
         imgEl.removeAttribute("src");
+        imgEl.hidden = true;
         if (captionEl) captionEl.textContent = "";
         if (counterEl) counterEl.textContent = "";
         if (prevBtn) prevBtn.hidden = true;
@@ -2049,6 +2052,7 @@
         return;
       }
 
+      imgEl.hidden = false;
       imgEl.setAttribute("src", shot.src);
       imgEl.setAttribute("alt", shot.alt);
       captionEl.textContent = shot.caption || shot.alt;
@@ -2098,6 +2102,7 @@
       document.documentElement.classList.remove("lightbox-open");
       syncPageScrollLock();
       imgEl.removeAttribute("src");
+      imgEl.hidden = true;
 
       if (lastFocused && typeof lastFocused.focus === "function") {
         lastFocused.focus({ preventScroll: true });
@@ -2610,18 +2615,25 @@
     const panel = document.querySelector("#mobile-nav-panel");
     const toggles = [...document.querySelectorAll(".mobile-menu-toggle")];
     if (!panel || !toggles.length) return;
+    panel.setAttribute("aria-hidden", "true");
+    panel.setAttribute("inert", "");
     const setOpen = (open) => {
       header?.classList.toggle("is-menu-open", open);
       document.querySelectorAll(".scroll-nav-shell").forEach((shell) => {
         shell.classList.toggle("is-menu-open", open && shell.classList.contains("is-visible"));
       });
       panel.classList.toggle("is-open", open);
+      panel.toggleAttribute("inert", !open);
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
       document.body.classList.toggle("mobile-menu-open", open);
       syncPageScrollLock();
       toggles.forEach((toggle) => {
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
         toggle.setAttribute("aria-label", open ? "Zavřít menu" : "Otevřít menu");
       });
+      if (open) {
+        panel.querySelector("a")?.focus({ preventScroll: true });
+      }
     };
     toggles.forEach((toggle) => {
       toggle.addEventListener("click", (event) => {

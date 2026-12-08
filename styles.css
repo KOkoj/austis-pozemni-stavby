@@ -7301,7 +7301,7 @@ button.project-link {
   bottom: 10px;
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 0;
   background: rgba(20, 20, 20, 0.55);
   opacity: 0;
   transform: translateY(6px);
@@ -10918,9 +10918,9 @@ img[src*="placeholder-blueprint.svg"],
   white-space: nowrap;
 }
 
-.btn-red:hover::before,
-.btn-red:focus-visible::before {
-  opacity: 0;
+.lightbox-close,
+.lightbox-nav {
+  border-radius: 0;
 }
 
 .subpage-body .footer {
@@ -14898,7 +14898,8 @@ dialog.lightbox.is-text,
 
 .copy-id {
   margin: 0;
-  padding: 0;
+  padding: 8px 0;
+  min-height: 44px;
   border: 0;
   background: none;
   color: var(--ink);
@@ -15268,7 +15269,7 @@ html body .footer.site-footer small,
 }
 
 .projekty-page .realizace-chip:focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid #1e1e1e;
   outline-offset: 2px;
 }
 
@@ -15349,6 +15350,11 @@ html body .footer.site-footer small,
   box-shadow: 0 18px 40px rgba(105, 106, 109, 0.08);
 }
 
+.about-intro-media,
+.about-intro-copy {
+  min-width: 0;
+}
+
 .about-intro-media {
   position: relative;
   min-height: 320px;
@@ -15396,8 +15402,18 @@ html body .footer.site-footer small,
   gap: 0;
 }
 
+.career-band-copy,
+.career-band-media {
+  min-width: 0;
+}
+
 .career-band-copy {
   padding: 64px 56px 72px;
+}
+
+.career-band p,
+.career-band li {
+  overflow-wrap: break-word;
 }
 
 .career-band-copy h2 {
@@ -15507,15 +15523,6 @@ html body .footer.site-footer small,
 
 .poptavka-page .inquiry-form {
   padding: 8px 40px 56px;
-}
-
-.poptavka-page .inquiry-form fieldset {
-  grid-template-columns: 1fr;
-}
-
-.poptavka-page .inquiry-field,
-.poptavka-page .inquiry-field--full {
-  grid-column: 1 / -1;
 }
 
 .poptavka-page .inquiry-after {
@@ -15691,7 +15698,8 @@ html body .footer.site-footer small,
   }
 
   .career-band {
-    overflow: visible;
+    overflow: hidden;
+    max-width: 100%;
   }
 
   .about-intro-copy,
@@ -15723,5 +15731,52 @@ html body .footer.site-footer small,
   .poptavka-page .inquiry-form {
     padding-left: 24px;
     padding-right: 24px;
+  }
+}
+
+.hero-cycle-layer:not([src]),
+.mobile-hero-cycle-layer:not([src]),
+.lightbox-img:not([src]) {
+  visibility: hidden;
+  background: transparent;
+  box-shadow: none;
+}
+
+.inquiry-field input,
+.inquiry-field select,
+.inquiry-field textarea,
+.inquiry-field .austis-dd-field,
+#poptavka-form-el {
+  scroll-margin-top: 108px;
+}
+
+.austis-dd-toggle:focus-visible {
+  outline: 2px solid #1e1e1e;
+  outline-offset: 3px;
+}
+
+.projekty-page .austis-dd-toggle,
+.projekty-page .realizace-chip {
+  min-height: 44px;
+}
+
+.projekty-page .realizace-chip {
+  padding: 11px 14px;
+}
+
+@media (max-width: 1024px) {
+  .footer-links a,
+  .footer small a,
+  .footer .footer-cta-contacts a,
+  .text-link,
+  .mobile-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .text-link {
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 }
