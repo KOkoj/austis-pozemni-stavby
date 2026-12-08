@@ -12383,7 +12383,9 @@ body.search-overlay-open {
 }
 
 .lightbox-nav[hidden],
-.lightbox-close[hidden] {
+.lightbox-close[hidden],
+.lightbox-counter[hidden],
+.lightbox-caption[hidden] {
   display: none !important;
 }
 
@@ -15778,5 +15780,321 @@ html body .footer.site-footer small,
   .text-link {
     padding-top: 8px;
     padding-bottom: 8px;
+  }
+}
+
+/* ---- 2026-12-08 round: Kariéra, typy staveb, zarovnání, lightbox ---- */
+
+.o-spolecnosti-page .career-band {
+  display: grid;
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+  grid-template-areas: "copy media";
+  align-items: stretch;
+  min-height: clamp(560px, 68vh, 780px);
+  overflow: hidden;
+  padding: 0 !important;
+  background: #1e1e1e;
+  color: #fff;
+}
+
+.o-spolecnosti-page .career-band-copy {
+  grid-area: copy;
+  min-width: 0;
+  padding: 64px var(--flow-pad-x, 36px) 72px;
+}
+
+.o-spolecnosti-page .career-band-media {
+  grid-area: media;
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #1e1e1e;
+}
+
+.o-spolecnosti-page .career-band-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.o-spolecnosti-page .career-band h2,
+.o-spolecnosti-page .career-band-copy h2 {
+  color: #fff;
+}
+
+.o-spolecnosti-page .career-band p,
+.o-spolecnosti-page .career-band li {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.o-spolecnosti-page .career-interest {
+  margin-top: 32px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.o-spolecnosti-page .career-interest p {
+  margin: 0 0 22px;
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.o-spolecnosti-page .career-interest a:not(.btn) {
+  color: #fff;
+}
+
+.o-spolecnosti-page .career-band .btn.btn-red {
+  background: #fff;
+  color: #1e1e1e;
+}
+
+.o-spolecnosti-page .career-band .btn.btn-red .btn-label {
+  color: #1e1e1e;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .o-spolecnosti-page .career-band .btn.btn-red:hover,
+  .o-spolecnosti-page .career-band .btn.btn-red:focus-visible {
+    background: #f2f2f0;
+    color: #1e1e1e;
+  }
+
+  .o-spolecnosti-page .career-band .btn.btn-red:hover .btn-label,
+  .o-spolecnosti-page .career-band .btn.btn-red:focus-visible .btn-label {
+    color: #1e1e1e;
+  }
+}
+
+.sluzby-page .sv-head,
+.sluzby-page .sv-kinds-title,
+.sluzby-page .sv-kinds,
+.sluzby-page .sv-points:not(.sv-kinds) {
+  padding-left: var(--flow-pad-x, 36px);
+  padding-right: var(--flow-pad-x, 36px);
+}
+
+.sluzby-page .sv-kinds-title {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.sluzby-page .sv-kinds .sv-point {
+  border-bottom: 1px solid rgba(30, 30, 30, 0.12);
+}
+
+.sluzby-page .sv-kinds .sv-point:first-child {
+  padding-left: 0;
+}
+
+.o-spolecnosti-page .about-intro.flow-first {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "copy media";
+}
+
+.o-spolecnosti-page .about-intro-copy {
+  grid-area: copy;
+  padding: 56px var(--flow-pad-x, 36px);
+}
+
+.o-spolecnosti-page .about-intro-media {
+  grid-area: media;
+}
+
+.o-spolecnosti-page .about-intro-copy h2 {
+  margin: 0 0 18px;
+}
+
+.o-spolecnosti-page main .about-prose {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: var(--flow-pad-x, 36px) !important;
+  padding-right: var(--flow-pad-x, 36px) !important;
+}
+
+.o-spolecnosti-page main .about-prose > h2 {
+  position: static !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  margin: 0 0 18px !important;
+  max-width: none;
+}
+
+.o-spolecnosti-page main .about-prose > *:not(h2) {
+  grid-column: auto !important;
+  max-width: 62ch;
+}
+
+.o-spolecnosti-page .trio > h2,
+.o-spolecnosti-page .austis-sites h2 {
+  margin-left: var(--flow-pad-x, 36px);
+  margin-right: var(--flow-pad-x, 36px);
+}
+
+.o-spolecnosti-page .austis-sites {
+  padding-left: var(--flow-pad-x, 36px);
+  padding-right: var(--flow-pad-x, 36px);
+}
+
+.o-spolecnosti-page .austis-sites h2 {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+dialog.lightbox[open],
+dialog.lightbox:modal,
+.lightbox.is-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.55fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 28px 56px;
+  padding: 72px clamp(48px, 6vw, 88px) 48px;
+  overflow: auto;
+}
+
+.lightbox-stage {
+  grid-column: 1;
+  width: fit-content;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.lightbox-img {
+  display: block;
+  max-height: calc(100vh - 220px);
+}
+
+.lightbox-caption {
+  align-self: stretch;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+
+.lightbox-caption:empty {
+  display: none;
+  padding: 0;
+}
+
+.lightbox-viz:not([hidden]) {
+  margin-top: 16px;
+}
+
+.lightbox-info {
+  grid-column: 2;
+  width: auto;
+  max-width: 38ch;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+}
+
+.lightbox-info h2 {
+  margin: 0 0 12px;
+}
+
+.lightbox-info p {
+  margin: 0 0 14px;
+}
+
+.projekty-page .realizace-card.is-static,
+.projekty-page .realizace-card:not([data-lightbox]) {
+  cursor: default;
+}
+
+.projekty-page .realizace-card.is-static:hover .realizace-media img,
+.projekty-page .realizace-card.is-static:focus-visible .realizace-media img,
+.projekty-page .realizace-card:not([data-lightbox]):hover .realizace-media img,
+.projekty-page .realizace-card:not([data-lightbox]):focus-visible .realizace-media img {
+  transform: none;
+}
+
+@media (max-width: 1024px) {
+  .sluzby-page .sv-kinds .sv-point {
+    border-bottom: 0;
+  }
+
+  .sluzby-page .sv-kinds .sv-point:nth-last-child(-n+2) {
+    border-bottom: 1px solid rgba(30, 30, 30, 0.12);
+  }
+
+  .sluzby-page .sv-kinds .sv-point:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .o-spolecnosti-page .career-band,
+  .o-spolecnosti-page .about-intro.flow-first {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "media" "copy";
+    min-height: 0;
+  }
+
+  .o-spolecnosti-page .career-band-media,
+  .o-spolecnosti-page .about-intro-media {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .o-spolecnosti-page .career-band-copy,
+  .o-spolecnosti-page .about-intro-copy {
+    padding: 36px var(--flow-pad-x, 24px) 40px;
+  }
+
+  dialog.lightbox[open],
+  dialog.lightbox:modal,
+  .lightbox.is-open {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: stretch;
+    gap: 24px;
+    padding: 64px 20px 28px;
+  }
+
+  .lightbox-stage,
+  .lightbox-info {
+    grid-column: 1;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .lightbox-img {
+    max-height: min(58vh, calc(100vh - 260px));
+  }
+
+  .lightbox-stage {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sluzby-page .sv-kinds .sv-point,
+  .sluzby-page .sv-kinds .sv-point:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+
+  .sluzby-page .sv-kinds .sv-point:last-child {
+    border-bottom: 1px solid rgba(30, 30, 30, 0.12);
+  }
+
+  .sluzby-page .sv-kinds .sv-point {
+    padding-left: 0;
   }
 }

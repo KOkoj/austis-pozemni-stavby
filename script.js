@@ -2000,11 +2000,22 @@
               w: Number(shot.w) || 0,
               h: Number(shot.h) || 0,
               viz: Boolean(shot.viz),
-            }));
+            })).filter((shot) => shot.src);
           }
         } catch (error) {
           /* fall through to DOM shots */
         }
+      }
+
+      const fromCard = el.querySelector(".realizace-media:not(.is-placeholder) img");
+      if (fromCard?.getAttribute("src")) {
+        return [{
+          src: fromCard.getAttribute("src"),
+          alt: fromCard.getAttribute("alt") || "",
+          caption: fromCard.getAttribute("alt") || "",
+          w: Number(fromCard.getAttribute("width")) || 0,
+          h: Number(fromCard.getAttribute("height")) || 0,
+        }];
       }
 
       return Array.from(el.querySelectorAll(".ref-shot")).map((shot) => {
@@ -2012,6 +2023,7 @@
         return {
           src: shot.dataset.full || img?.getAttribute("src") || "",
           alt: img?.getAttribute("alt") || "",
+          caption: img?.getAttribute("alt") || "",
           w: Number(shot.dataset.w || img?.getAttribute("width")) || 0,
           h: Number(shot.dataset.h || img?.getAttribute("height")) || 0,
         };
@@ -2041,29 +2053,31 @@
 
     function render() {
       const shot = currentShots[currentIndex];
+      const multiple = currentShots.length > 1;
       lightbox.classList.toggle("is-text", !currentShots.length);
+      if (prevBtn) prevBtn.hidden = !multiple;
+      if (nextBtn) nextBtn.hidden = !multiple;
+      if (counterEl) {
+        counterEl.hidden = !multiple;
+        counterEl.textContent = multiple ? `${currentIndex + 1} / ${currentShots.length}` : "";
+      }
       if (!shot) {
         imgEl.removeAttribute("src");
         imgEl.hidden = true;
         if (captionEl) captionEl.textContent = "";
-        if (counterEl) counterEl.textContent = "";
-        if (prevBtn) prevBtn.hidden = true;
-        if (nextBtn) nextBtn.hidden = true;
         return;
       }
 
       imgEl.hidden = false;
       imgEl.setAttribute("src", shot.src);
-      imgEl.setAttribute("alt", shot.alt);
-      captionEl.textContent = shot.caption || shot.alt;
+      imgEl.setAttribute("alt", shot.alt || "");
+      if (captionEl) {
+        captionEl.textContent = shot.caption || shot.alt || "";
+        captionEl.hidden = !captionEl.textContent;
+      }
       if (vizEl) vizEl.hidden = !shot.viz;
-      counterEl.textContent = `${currentIndex + 1} / ${currentShots.length}`;
       imgEl.style.setProperty("--native-w", shot.w ? `${shot.w}px` : "100%");
       imgEl.style.setProperty("--native-h", shot.h ? `${shot.h}px` : "calc(100vh - 168px)");
-
-      const multiple = currentShots.length > 1;
-      prevBtn.hidden = !multiple;
-      nextBtn.hidden = !multiple;
     }
 
     function step(delta) {
@@ -2076,8 +2090,11 @@
     }
 
     function open(shots, index, card) {
-      currentShots = shots;
-      currentIndex = index;
+      currentShots = (shots || []).filter((shot) => shot && shot.src);
+      if (!currentShots.length) {
+        return;
+      }
+      currentIndex = Math.min(Math.max(Number(index) || 0, 0), currentShots.length - 1);
       lastFocused = document.activeElement;
       fillInfo(card);
       render();
@@ -2086,45 +2103,72 @@
       document.documentElement.classList.add("lightbox-open");
       syncPageScrollLock();
 
-      if (typeof lightbox.showModal === "function") {
-        if (!lightbox.open) lightbox.showModal();
-      } else {
+      try {
+        if (typeof lightbox.showModal === "function") {
+          if (!lightbox.open) lightbox.showModal();
+        } else {
+          lightbox.classList.add("is-open");
+        }
+      } catch (error) {
         lightbox.classList.add("is-open");
       }
 
-      const focusTarget = currentShots.length > 1 ? nextBtn : lightbox.querySelector(".lightbox-close");
-      focusTarget.focus({ preventScroll: true });
+      const closeBtn = lightbox.querySelector(".lightbox-close");
+      const focusTarget = currentShots.length > 1 && nextBtn && !nextBtn.hidden ? nextBtn : closeBtn;
+      try {
+        focusTarget?.focus({ preventScroll: true });
+      } catch (error) {
+        /* keep the dialog usable even if focus cannot move */
+      }
     }
 
     function finishClose() {
-      lightbox.classList.remove("is-open");
+      lightbox.classList.remove("is-open", "is-text");
       document.body.classList.remove("lightbox-open");
       document.documentElement.classList.remove("lightbox-open");
-      syncPageScrollLock();
+      try {
+        syncPageScrollLock();
+      } catch (error) {
+        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
+      }
       imgEl.removeAttribute("src");
       imgEl.hidden = true;
+      if (captionEl) captionEl.textContent = "";
 
-      if (lastFocused && typeof lastFocused.focus === "function") {
-        lastFocused.focus({ preventScroll: true });
-      }
-
+      const restore = lastFocused;
       lastFocused = null;
+      try {
+        restore?.focus?.({ preventScroll: true });
+      } catch (error) {
+        /* page remains usable */
+      }
     }
 
-    function requestClose() {
-      if (lightbox.open) {
-        lightbox.close();
-        return;
+    function requestClose(event) {
+      event?.preventDefault?.();
+      event?.stopPropagation?.();
+      try {
+        if (lightbox.open) lightbox.close();
+      } catch (error) {
+        /* still unlock below */
       }
-
       finishClose();
     }
 
     galleries.forEach((gallery) => {
       const shots = parseGallery(gallery);
+      if (!shots.length) {
+        gallery.classList.add("is-static");
+        gallery.removeAttribute("data-lightbox");
+        gallery.removeAttribute("role");
+        gallery.removeAttribute("tabindex");
+        gallery.removeAttribute("aria-label");
+        return;
+      }
       if (!gallery.getAttribute("aria-label")) {
         const title = gallery.querySelector(".realizace-title")?.textContent?.trim();
-        if (title) gallery.setAttribute("aria-label", `${title} – otevřít detail`);
+        if (title) gallery.setAttribute("aria-label", `${title} – otevřít galerii`);
       }
       if (!gallery.hasAttribute("tabindex")) gallery.setAttribute("tabindex", "0");
       if (!gallery.getAttribute("role")) gallery.setAttribute("role", "button");
@@ -2144,14 +2188,19 @@
       });
     });
 
-    prevBtn.addEventListener("click", () => step(-1));
-    nextBtn.addEventListener("click", () => step(1));
+    prevBtn?.addEventListener("click", () => step(-1));
+    nextBtn?.addEventListener("click", () => step(1));
     closeEls.forEach((el) => el.addEventListener("click", requestClose));
     lightbox.addEventListener("close", finishClose);
+    lightbox.addEventListener("cancel", requestClose);
     lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox || event.target === lightbox.querySelector(".lightbox-backdrop")) {
-        requestClose();
-      }
+      const onChrome = event.target === lightbox
+        || event.target.classList?.contains("lightbox-backdrop")
+        || event.target.closest("[data-lightbox-close]");
+      if (onChrome) requestClose(event);
+    });
+    imgEl.addEventListener("error", () => {
+      imgEl.hidden = true;
     });
     lightbox.addEventListener("touchstart", (event) => {
       touchStartX = event.changedTouches[0]?.clientX || 0;
