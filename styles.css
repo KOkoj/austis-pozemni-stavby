@@ -14476,7 +14476,7 @@ html body .footer.site-footer small {
   width: 20px;
   height: 20px;
   margin-top: 3px;
-  color: var(--red);
+  color: currentColor;
 }
 
 .sluzby-page .sv-point h3 {
