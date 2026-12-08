@@ -852,7 +852,8 @@ html.hero-precommit .hero-is-choreo .hero-side {
   height: 1px;
 }
 
-.home-page .line-hero-image-top {
+.home-page .line-hero-image-top,
+.home-page .line-hero-bottom {
   display: none;
 }
 
@@ -8790,6 +8791,29 @@ html.has-media-parallax .gd-split figure > img {
   color: var(--red);
 }
 
+.home-page #co-zajistime .check-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .home-page #co-zajistime .check-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-page #co-zajistime .trio-cta {
+  margin: 0 var(--flow-pad-x, 36px);
+  padding: 8px 0 36px;
+}
+
+.home-page #co-zajistime .trio-cta .btn {
+  margin: 0;
+  width: fit-content;
+}
+
 .home-page .trio-grid article .text-link {
   display: inline-block;
   margin-top: 4px;
@@ -10849,7 +10873,8 @@ img[src*="placeholder-blueprint.svg"],
 .flow-subpage .footer-cta-wrap .btn,
 .flow-subpage .contact-actions .btn,
 .flow-subpage .career-block .btn,
-.flow-subpage .about-prose .btn {
+.flow-subpage .about-prose .btn,
+.home-page #co-zajistime .trio-cta .btn {
   width: fit-content;
   min-width: 188px;
   max-width: 100%;
@@ -10898,7 +10923,8 @@ img[src*="placeholder-blueprint.svg"],
   .flow-subpage .footer-cta-wrap .btn,
   .flow-subpage .contact-actions .btn,
   .flow-subpage .career-block .btn,
-  .flow-subpage .about-prose .btn {
+  .flow-subpage .about-prose .btn,
+  .home-page #co-zajistime .trio-cta .btn {
     white-space: normal;
     width: fit-content;
     height: auto;
@@ -13642,6 +13668,7 @@ p, li, dd { text-wrap: pretty; }
   padding: 0 !important;
   border: 0 !important;
   background: transparent;
+  cursor: default;
 }
 
 .home-page #spoluprace .contact-step-num {
@@ -13667,8 +13694,7 @@ p, li, dd { text-wrap: pretty; }
   transform: translateY(8px);
   transition:
     opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 300ms ease;
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-page #spoluprace .contact-steps.is-in-view .contact-step-num {
@@ -13677,19 +13703,19 @@ p, li, dd { text-wrap: pretty; }
 }
 
 .home-page #spoluprace .contact-steps.is-in-view li:nth-child(1) .contact-step-num {
-  transition-delay: 0ms, 0ms, 0ms;
+  transition-delay: 0ms;
 }
 
 .home-page #spoluprace .contact-steps.is-in-view li:nth-child(2) .contact-step-num {
-  transition-delay: 120ms, 120ms, 0ms;
+  transition-delay: 120ms;
 }
 
 .home-page #spoluprace .contact-steps.is-in-view li:nth-child(3) .contact-step-num {
-  transition-delay: 240ms, 240ms, 0ms;
+  transition-delay: 240ms;
 }
 
 .home-page #spoluprace .contact-steps.is-in-view li:nth-child(4) .contact-step-num {
-  transition-delay: 360ms, 360ms, 0ms;
+  transition-delay: 360ms;
 }
 
 .home-page #spoluprace .contact-steps li::after {
@@ -13702,7 +13728,6 @@ p, li, dd { text-wrap: pretty; }
   height: 1px;
   background: transparent;
   pointer-events: none;
-  transition: background-color 300ms ease;
 }
 
 .home-page #spoluprace .contact-steps li:last-child::after {
@@ -13905,7 +13930,7 @@ p, li, dd { text-wrap: pretty; }
     opacity: 1;
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms ease;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .home-page #spoluprace .contact-steps.is-in-view li::before {
@@ -13991,20 +14016,6 @@ p, li, dd { text-wrap: pretty; }
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .home-page #spoluprace .contact-steps li:hover .contact-step-num,
-  .home-page #spoluprace .contact-steps li:focus-within .contact-step-num {
-    color: var(--red);
-  }
-
-  .home-page #spoluprace .contact-steps li:hover::after,
-  .home-page #spoluprace .contact-steps li:focus-within::after,
-  .home-page #spoluprace .contact-steps li:hover::before,
-  .home-page #spoluprace .contact-steps li:focus-within::before {
-    background: var(--red);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home-page #spoluprace .contact-steps::before,
   .home-page #spoluprace .contact-steps li::before,
@@ -14012,7 +14023,7 @@ p, li, dd { text-wrap: pretty; }
   .home-page #spoluprace .contact-step-num {
     opacity: 1;
     transform: none;
-    transition: color 300ms ease, background-color 300ms ease;
+    transition: none;
   }
 
   .home-page #spoluprace .contact-steps.is-in-view li:nth-child(1) .contact-step-num,
