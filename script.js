@@ -202,6 +202,14 @@
     targets.forEach(reveal);
   }
 
+  function asWebpSrc(src) {
+    const value = String(src || "");
+    if (/\.svg(\?.*)?$/i.test(value)) {
+      return value;
+    }
+    return value.replace(/\.(png|jpe?g)(\?.*)?$/i, ".webp$2");
+  }
+
   const bodyDataset = document.body?.dataset ?? {};
   const heroSlide = {
     src: bodyDataset.heroImage || "assets/photos/agrotechnology-park-liberec-4.webp",
@@ -726,6 +734,446 @@
     });
   }
 
+  function parseHeroCycleSlides() {
+    const current = {
+      src: heroSlide.src,
+      label: heroSlide.name,
+    };
+    const raw = (document.body?.dataset?.heroCycle || "").trim();
+
+    if (!raw) {
+      return [current];
+    }
+
+    let parsed = [];
+
+    if (raw.startsWith("[")) {
+      try {
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        parsed = [];
+      }
+    } else {
+      parsed = raw.split(",").map((src) => ({ src: src.trim() }));
+    }
+
+    const slides = parsed
+      .map((item) => {
+        if (typeof item === "string") {
+          return { src: asWebpSrc(item), label: current.label };
+        }
+
+        return {
+          src: asWebpSrc(item.src || current.src),
+          label: item.label || item.name || current.label,
+          objectPosition: item.objectPosition || "",
+        };
+      })
+      .filter((slide) => slide.src);
+
+    if (!slides.length) {
+      return [current];
+    }
+
+    if (slides[0].src !== current.src) {
+      slides.unshift(current);
+    }
+
+    return slides;
+  }
+
+  function probeImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src;
+    });
+  }
+
+  function ensureZoomFrame(img) {
+    if (!img) {
+      return null;
+    }
+
+    if (img.parentElement?.classList.contains("hero-cycle-zoom")) {
+      return img.parentElement;
+    }
+
+    const zoom = document.createElement("div");
+    zoom.className = "hero-cycle-zoom";
+
+    if (img.parentElement?.classList.contains("hero-zoom-frame")) {
+      img.parentElement.appendChild(zoom);
+      zoom.appendChild(img);
+      return zoom;
+    }
+
+    const frame = document.createElement("div");
+    frame.className = "hero-zoom-frame";
+    img.parentNode.insertBefore(frame, img);
+    zoom.appendChild(img);
+    frame.appendChild(zoom);
+    return zoom;
+  }
+
+  function restartKenBurns(el) {
+    if (!el) {
+      return;
+    }
+
+    el.classList.remove("is-ken");
+    void el.offsetWidth;
+    el.classList.add("is-ken");
+  }
+
+  function whenHeroSettled(onSettled) {
+    const heroSection = document.querySelector(".hero, .mobile-hero");
+
+    if (heroSection?.classList.contains("hero-is-settled")) {
+      onSettled();
+      return;
+    }
+
+    let started = false;
+    const kickoff = () => {
+      if (started) {
+        return;
+      }
+      started = true;
+      onSettled();
+    };
+
+    const settleObserver = new MutationObserver(() => {
+      const settled = document.querySelector(".hero.hero-is-settled, .mobile-hero.hero-is-settled");
+      if (settled) {
+        settleObserver.disconnect();
+        kickoff();
+      }
+    });
+
+    document.querySelectorAll(".hero, .mobile-hero").forEach((el) => {
+      settleObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+
+    window.setTimeout(() => {
+      settleObserver.disconnect();
+      if (document.querySelector(".hero.hero-is-settled, .mobile-hero.hero-is-settled")) {
+        kickoff();
+      }
+    }, 6000);
+  }
+
+  // Rotating hero background: after the intro settles, a line above the address
+  // badge fills left → right, then the still image crossfades and the label swaps.
+  async function initHeroBackgroundCycle() {
+    const rawCycle = (document.body?.dataset?.heroCycle || "").trim();
+    /* Inner pages stay on a single still — no Ken Burns loop or progress bar. */
+    if (!rawCycle) {
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const requested = parseHeroCycleSlides();
+    const slides = [];
+    const seen = new Set();
+
+    for (const slide of requested) {
+      if (seen.has(slide.src)) {
+        continue;
+      }
+
+      const exists = await probeImage(slide.src);
+      if (!exists) {
+        continue;
+      }
+
+      seen.add(slide.src);
+      slides.push(slide);
+    }
+
+    if (!slides.length) {
+      slides.push({ src: heroSlide.src, label: heroSlide.name });
+    }
+
+    const fadeMs = 1200;
+    const intervalMs = Math.max(
+      fadeMs + 1800,
+      parseInt(document.body.dataset.heroCycleInterval || "8000", 10) || 8000,
+    );
+    const canCycle = slides.length > 1;
+
+    document.querySelectorAll(".hero, .mobile-hero").forEach((section) => {
+      section.style.setProperty("--slide-hold", `${intervalMs}ms`);
+    });
+
+    let stillFrames = [];
+
+    function attachZoomFrames() {
+      document.querySelectorAll(".hero, .mobile-hero").forEach((section) => {
+        section.classList.add("has-hero-zoom");
+      });
+
+      stillFrames = [
+        ensureZoomFrame(document.querySelector(".hero-bg-still")),
+        ensureZoomFrame(document.querySelector(".mobile-hero-still")),
+      ].filter(Boolean);
+
+      return stillFrames;
+    }
+
+    function ensureProgressTracks() {
+      document.body.classList.add("has-hero-cycle");
+      document.querySelectorAll(".slide-dots").forEach((badge) => {
+        if (badge.querySelector(".slide-progress")) {
+          return;
+        }
+
+        const track = document.createElement("span");
+        track.className = "slide-progress";
+        track.setAttribute("aria-hidden", "true");
+        track.innerHTML = '<span class="slide-progress-bar"></span>';
+        badge.prepend(track);
+      });
+
+      const tracks = Array.from(document.querySelectorAll(".slide-progress"));
+      tracks.forEach((track) => {
+        track.style.setProperty("--slide-hold", `${intervalMs}ms`);
+      });
+      return tracks;
+    }
+
+    function restartProgress(tracks) {
+      tracks.forEach((track) => {
+        track.classList.remove("is-running");
+        void track.offsetWidth;
+        track.classList.add("is-running");
+      });
+    }
+
+    if (!canCycle) {
+      const progressTracks = ensureProgressTracks();
+      whenHeroSettled(() => {
+        attachZoomFrames().forEach(restartKenBurns);
+        restartProgress(progressTracks);
+      });
+      return;
+    }
+
+    document.body.style.setProperty("--hero-cycle-fade", `${fadeMs}ms`);
+    const progressTracks = ensureProgressTracks();
+    const labelEls = Array.from(document.querySelectorAll(".slide-label, .mobile-hero-label"));
+
+    const targets = [
+      { stack: ".hero-bg-stack", layerClass: "hero-cycle-layer" },
+      { stack: ".mobile-hero-bg-stack", layerClass: "mobile-hero-cycle-layer" },
+    ]
+      .map(({ stack, layerClass }) => {
+        const stackEl = document.querySelector(stack);
+
+        if (!stackEl) {
+          return null;
+        }
+
+        const still = stackEl.querySelector(".hero-bg-still, .mobile-hero-still");
+        const zoom = ensureZoomFrame(still);
+
+        if (!zoom) {
+          return null;
+        }
+
+        const makeLayer = () => {
+          const frame = document.createElement("div");
+          frame.className = "hero-cycle-frame";
+          const layer = document.createElement("img");
+          layer.className = layerClass;
+          layer.alt = "";
+          layer.setAttribute("aria-hidden", "true");
+          layer.decoding = "async";
+          frame.appendChild(layer);
+          zoom.appendChild(frame);
+          return { frame, layer };
+        };
+
+        return { stackEl, zoom, layers: [makeLayer(), makeLayer()], frontIdx: -1 };
+      })
+      .filter(Boolean);
+
+    if (!targets.length) {
+      whenHeroSettled(() => {
+        attachZoomFrames().forEach(restartKenBurns);
+      });
+      return;
+    }
+
+    slides.forEach((slide) => {
+      const preload = new Image();
+      preload.src = slide.src;
+    });
+
+    let index = 0;
+    let advancing = false;
+    let loopTimer = 0;
+
+    function setSlideLabel(text) {
+      labelEls.forEach((el) => {
+        if (el.textContent === text) {
+          return;
+        }
+
+        el.classList.add("is-swapping");
+        window.setTimeout(() => {
+          el.textContent = text;
+          el.classList.remove("is-swapping");
+        }, 180);
+      });
+    }
+
+    function stackIsVisible(stackEl) {
+      return Boolean(stackEl?.getClientRects().length);
+    }
+
+    function waitForImage(img) {
+      return new Promise((resolve) => {
+        if (img.complete) {
+          resolve();
+          return;
+        }
+
+        const finish = () => {
+          img.removeEventListener("load", finish);
+          img.removeEventListener("error", finish);
+          resolve();
+        };
+
+        img.addEventListener("load", finish);
+        img.addEventListener("error", finish);
+
+        if (img.complete) {
+          finish();
+        }
+      });
+    }
+
+    async function decodeInto(layer, slide) {
+      if (slide.objectPosition) {
+        layer.style.objectPosition = slide.objectPosition;
+      } else {
+        layer.style.removeProperty("object-position");
+      }
+
+      if (layer.getAttribute("src") !== slide.src) {
+        layer.src = slide.src;
+      }
+
+      await waitForImage(layer);
+
+      if (typeof layer.decode === "function" && layer.naturalWidth > 0) {
+        try {
+          await layer.decode();
+        } catch (e) {
+          /* fade in with the decoded bitmap if the browser already has it */
+        }
+      }
+    }
+
+    function prefetchSlide(slide) {
+      targets.forEach((target) => {
+        const backIdx = target.frontIdx === 0 ? 1 : 0;
+        void decodeInto(target.layers[backIdx].layer, slide);
+      });
+    }
+
+    async function advance() {
+      if (advancing) {
+        return;
+      }
+
+      advancing = true;
+      const next = (index + 1) % slides.length;
+      const slide = slides[next];
+
+      await Promise.all(
+        targets.map(async (target) => {
+          const incomingIdx = target.frontIdx === 0 ? 1 : 0;
+          const incoming = target.layers[incomingIdx];
+          target.incomingIdx = incomingIdx;
+
+          const ready = decodeInto(incoming.layer, slide);
+          if (stackIsVisible(target.stackEl)) {
+            await ready;
+          }
+        }),
+      );
+
+      targets.forEach((target) => {
+        const incoming = target.layers[target.incomingIdx];
+        const previous =
+          target.frontIdx >= 0 ? target.layers[target.frontIdx] : null;
+
+        incoming.frame.classList.remove("is-visible");
+        incoming.frame.style.zIndex = "4";
+
+        if (previous && previous !== incoming) {
+          previous.frame.style.zIndex = "3";
+        }
+      });
+
+      targets.forEach((target) => {
+        void target.layers[target.incomingIdx].frame.offsetWidth;
+      });
+
+      targets.forEach((target) => {
+        target.layers[target.incomingIdx].frame.classList.add("is-visible");
+      });
+
+      setSlideLabel(slide.label);
+
+      window.setTimeout(() => {
+        targets.forEach((target) => {
+          const incoming = target.layers[target.incomingIdx];
+
+          if (target.frontIdx >= 0 && target.frontIdx !== target.incomingIdx) {
+            const previous = target.layers[target.frontIdx];
+            previous.frame.style.transition = "none";
+            previous.frame.classList.remove("is-visible");
+            previous.frame.style.zIndex = "2";
+            void previous.frame.offsetWidth;
+            previous.frame.style.removeProperty("transition");
+          }
+
+          incoming.frame.style.zIndex = "3";
+          target.frontIdx = target.incomingIdx;
+        });
+
+        index = next;
+        advancing = false;
+        prefetchSlide(slides[(next + 1) % slides.length]);
+      }, fadeMs + 80);
+    }
+
+    function start() {
+      attachZoomFrames();
+      stillFrames.forEach(restartKenBurns);
+      restartProgress(progressTracks);
+      prefetchSlide(slides[1 % slides.length]);
+
+      const tick = async () => {
+        await advance();
+        restartProgress(progressTracks);
+        loopTimer = window.setTimeout(tick, intervalMs);
+      };
+
+      loopTimer = window.setTimeout(tick, intervalMs);
+    }
+
+    whenHeroSettled(start);
+    window.addEventListener("pagehide", () => window.clearTimeout(loopTimer));
+  }
+
   function prepareHeroDots() {
     const heroVideo = document.querySelector(".hero-bg-video");
     const heroStill = document.querySelector(".hero-bg-still");
@@ -761,6 +1209,10 @@
       heroStill.src = heroSlide.src;
       heroStill.alt = heroSlide.name;
     }
+
+    document.querySelectorAll(".slide-label, .mobile-hero-label").forEach((el) => {
+      el.textContent = heroSlide.name;
+    });
 
     return {
       getActiveIndex: () => 0,
@@ -2298,6 +2750,7 @@
   initMobileMenu();
   initSiteSearch();
   initInquiryForm();
+  initHeroBackgroundCycle();
   initHeroParallax();
   initMediaParallax();
   initBackToTop();
