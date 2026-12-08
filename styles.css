@@ -11102,9 +11102,9 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 .austis-home .hero-copy-eyebrow {
   margin: 0;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 20px;
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   line-height: 1.2;
   text-transform: none;
 }
@@ -11114,7 +11114,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   margin: 0;
   max-width: none;
   color: var(--ink);
-  font-size: 44px;
+  font-size: 32px;
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -11164,11 +11164,14 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
     padding: calc(32px / var(--scale)) var(--home-inset-hero);
   }
 
-  .austis-home .hero-copy h1,
-  .austis-home .hero-copy h1:has(.hero-title-brand),
   .austis-page .hero-copy h1,
   .flow-subpage .hero-copy h1 {
     font-size: clamp(32px, 2.9vw, 41px);
+  }
+
+  .austis-home .hero-copy h1,
+  .austis-home .hero-copy h1:has(.hero-title-brand) {
+    font-size: clamp(24px, 2.15vw, 30px);
   }
 }
 
@@ -11453,9 +11456,9 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   .austis-home .mobile-hero-panel .hero-copy-eyebrow {
     margin: 0;
     color: var(--ink);
-    font-size: 12px;
+    font-size: 18px;
     font-weight: 400;
-    letter-spacing: 0;
+    letter-spacing: 0.01em;
     line-height: 1.2;
     text-transform: none;
   }
@@ -11569,7 +11572,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 
   .austis-home .mobile-hero-panel .hero-copy-main .mobile-hero-title {
     margin: 0;
-    font-size: clamp(28px, 7vw, 36px);
+    font-size: clamp(21px, 5.1vw, 27px);
     line-height: 1.08;
     letter-spacing: -0.02em;
     max-width: 14em;
@@ -12619,7 +12622,7 @@ body.mobile-menu-open .back-to-top {
 
   .austis-home .hero-copy-title {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     justify-content: space-between;
     align-self: stretch;
     gap: 0;
@@ -12630,7 +12633,7 @@ body.mobile-menu-open .back-to-top {
 
   .austis-home .hero-copy-lead,
   .austis-home .hero-copy-main .hero-copy-lead {
-    align-self: start;
+    align-self: end;
   }
 
   .austis-home .hero-copy h1,
