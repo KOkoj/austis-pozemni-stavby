@@ -11106,12 +11106,12 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   right: auto;
   bottom: auto;
   margin: 0;
-  max-width: 34em;
+  max-width: 64ch;
   max-height: none;
   color: #3d3e42;
-  font-size: min(20px, calc(20px / var(--scale)));
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
   letter-spacing: 0;
   text-wrap: pretty;
 }
@@ -11463,6 +11463,10 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
     display: none;
   }
 
+  .austis-home .mobile-hero .slide-dots {
+    display: none;
+  }
+
   .austis-home .mobile-hero,
   .austis-page .mobile-hero {
     --mobile-hero-media: clamp(320px, 48vh, 440px);
@@ -11544,7 +11548,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   .austis-home .mobile-hero-panel .hero-copy-lead {
     color: #3d3e42;
     font-weight: 400;
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .austis-home .mobile-hero-actions,
@@ -12566,11 +12570,11 @@ body.mobile-menu-open .back-to-top {
 
 @media (min-width: 1025px) {
   .austis-home .hero-copy-main {
-    display: grid;
-    grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr);
-    column-gap: clamp(40px, 4.8vw, 80px);
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
+    gap: 16px;
     overflow: visible;
     padding: calc(40px / var(--scale)) var(--home-inset-hero) calc(32px / var(--scale));
   }
@@ -12591,9 +12595,9 @@ body.mobile-menu-open .back-to-top {
   .austis-page .hero-copy-lead,
   .austis-page .hero-copy-main .hero-copy-lead {
     margin: 0;
-    max-width: 50ch;
+    max-width: 64ch;
     color: #3d3e42;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 1.6;
     letter-spacing: 0;
@@ -12692,11 +12696,11 @@ body.mobile-menu-open .back-to-top {
 
   .austis-home .mobile-hero-panel .hero-copy-lead {
     margin: 0;
-    max-width: none;
+    max-width: 64ch;
     color: #3d3e42;
     font-size: 16px;
     font-weight: 400;
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .austis-home .mobile-hero-panel .hero-copy-main .mobile-hero-title {
