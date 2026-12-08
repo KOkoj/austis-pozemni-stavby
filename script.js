@@ -1671,7 +1671,10 @@
   }
 
   function initLightbox() {
-    const galleries = Array.from(document.querySelectorAll("[data-lightbox]"));
+    const galleries = Array.from(new Set([
+      ...document.querySelectorAll(".realizace-card"),
+      ...document.querySelectorAll("[data-lightbox]"),
+    ]));
     const lightbox = document.getElementById("lightbox");
 
     if (!galleries.length || !lightbox) {
@@ -1722,10 +1725,36 @@
       }).filter((shot) => shot.src);
     }
 
+    function fillInfo(card) {
+      const titleEl = lightbox.querySelector(".lightbox-title");
+      const descEl = lightbox.querySelector(".lightbox-desc");
+      const metaEl = lightbox.querySelector(".lightbox-meta");
+      if (titleEl) titleEl.textContent = card?.querySelector(".realizace-title")?.textContent?.trim() || "";
+      if (descEl) descEl.textContent = card?.querySelector(".realizace-desc")?.textContent?.trim() || "";
+      if (metaEl) {
+        metaEl.replaceChildren();
+        card?.querySelectorAll(".realizace-meta > div").forEach((row) => {
+          const dt = row.querySelector("dt")?.textContent?.trim();
+          const dd = row.querySelector("dd")?.textContent?.trim();
+          if (!dt && !dd) return;
+          const item = document.createElement("div");
+          item.textContent = dt && dd ? `${dt}: ${dd}` : (dd || dt);
+          metaEl.appendChild(item);
+        });
+      }
+      lightbox.classList.toggle("is-text", !currentShots.length);
+      lightbox.setAttribute("aria-label", titleEl?.textContent ? `Detail: ${titleEl.textContent}` : "Detail realizace");
+    }
+
     function render() {
       const shot = currentShots[currentIndex];
-
+      lightbox.classList.toggle("is-text", !currentShots.length);
       if (!shot) {
+        imgEl.removeAttribute("src");
+        if (captionEl) captionEl.textContent = "";
+        if (counterEl) counterEl.textContent = "";
+        if (prevBtn) prevBtn.hidden = true;
+        if (nextBtn) nextBtn.hidden = true;
         return;
       }
 
@@ -1751,10 +1780,11 @@
       render();
     }
 
-    function open(shots, index) {
+    function open(shots, index, card) {
       currentShots = shots;
       currentIndex = index;
       lastFocused = document.activeElement;
+      fillInfo(card);
       render();
       document.body.appendChild(lightbox);
       document.body.classList.add("lightbox-open");
@@ -1796,13 +1826,16 @@
 
     galleries.forEach((gallery) => {
       const shots = parseGallery(gallery);
-      if (!shots.length) {
-        return;
+      if (!gallery.getAttribute("aria-label")) {
+        const title = gallery.querySelector(".realizace-title")?.textContent?.trim();
+        if (title) gallery.setAttribute("aria-label", `${title} – otevřít detail`);
       }
+      if (!gallery.hasAttribute("tabindex")) gallery.setAttribute("tabindex", "0");
+      if (!gallery.getAttribute("role")) gallery.setAttribute("role", "button");
 
-      const opener = () => open(shots, 0);
+      const opener = () => open(shots, 0, gallery);
       gallery.addEventListener("click", (event) => {
-        if (event.target.closest("a")) {
+        if (event.target.closest("a, button")) {
           return;
         }
         opener();
@@ -2311,6 +2344,35 @@
     });
   }
 
+  function initCopyIds() {
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      const original = btn.textContent;
+      btn.addEventListener("click", async () => {
+        const value = btn.getAttribute("data-copy") || "";
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(value);
+          } else {
+            const input = document.createElement("input");
+            input.value = value;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand("copy");
+            input.remove();
+          }
+          btn.textContent = "Zkopírováno";
+          btn.classList.add("is-copied");
+          window.setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove("is-copied");
+          }, 1800);
+        } catch (error) {
+          btn.textContent = value;
+        }
+      });
+    });
+  }
+
   function initInquiryForm() {
     const form = document.querySelector(".inquiry-form");
     if (!form) return;
@@ -2321,6 +2383,7 @@
     const backBtn = form.querySelector("[data-inquiry-back]");
     const submitBtn = form.querySelector(".inquiry-submit-btn");
     const stepButtons = Array.from(form.querySelectorAll("[data-step-target]"));
+    const isMulti = form.classList.contains("is-multistep") && steps.length > 1;
     let current = 1;
 
     const showStatus = (kind, message) => {
@@ -2329,6 +2392,7 @@
       status.classList.toggle("is-success", kind === "success");
       status.classList.toggle("is-error", kind === "error");
       status.textContent = message;
+      status.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
 
     const requiredFor = (stepEl) => {
@@ -2392,27 +2456,31 @@
       first?.focus({ preventScroll: true });
     };
 
-    nextBtn?.addEventListener("click", () => goTo(current + 1));
-    backBtn?.addEventListener("click", () => goTo(current - 1, { validate: false }));
-    stepButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = Number(btn.getAttribute("data-step-target"));
-        if (!target || target === current) return;
-        if (target < current) {
-          goTo(target, { validate: false });
-          return;
-        }
-        goTo(target);
+    if (isMulti) {
+      nextBtn?.addEventListener("click", () => goTo(current + 1));
+      backBtn?.addEventListener("click", () => goTo(current - 1, { validate: false }));
+      stepButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.getAttribute("data-step-target"));
+          if (!target || target === current) return;
+          if (target < current) {
+            goTo(target, { validate: false });
+            return;
+          }
+          goTo(target);
+        });
       });
-    });
-    goTo(1, { validate: false });
+      goTo(1, { validate: false });
+    }
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const last = steps[steps.length - 1];
-      if (last && !validateStep(last)) {
-        goTo(steps.length, { validate: false });
-        return;
+      if (isMulti) {
+        const last = steps[steps.length - 1];
+        if (last && !validateStep(last)) {
+          goTo(steps.length, { validate: false });
+          return;
+        }
       }
       form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
       const data = new FormData(form);
@@ -2437,8 +2505,10 @@
       const invalid = checks.filter(([ok]) => !ok).map(([, field]) => field);
       if (invalid.length) {
         invalid.forEach((field) => field?.closest(".inquiry-field, .inquiry-consent")?.classList.add("is-invalid"));
-        const firstInvalidStep = Number(invalid[0]?.closest(".inquiry-step")?.dataset.step) || 3;
-        goTo(firstInvalidStep, { validate: false });
+        if (isMulti) {
+          const firstInvalidStep = Number(invalid[0]?.closest(".inquiry-step")?.dataset.step) || 3;
+          goTo(firstInvalidStep, { validate: false });
+        }
         invalid[0]?.focus();
         showStatus("error", email && !emailOk ? "Zadejte platný e-mail." : "Vyplňte prosím všechna povinná pole.");
         return;
@@ -2788,6 +2858,7 @@
   initMobileMenu();
   initSiteSearch();
   initInquiryForm();
+  initCopyIds();
   initHeroBackgroundCycle();
   initHeroParallax();
   initMediaParallax();
