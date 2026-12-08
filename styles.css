@@ -8189,10 +8189,27 @@ body.lightbox-open .mobile-nav-panel {
 
 .home-page .slide-dots,
 .austis-page .slide-dots {
-  width: max-content;
-  max-width: min(420px, 48vw);
+  left: calc(var(--content-right) - var(--hero-action-size, 224px));
+  right: auto;
+  width: var(--hero-action-size, 224px);
+  min-width: var(--hero-action-size, 224px);
+  max-width: var(--hero-action-size, 224px);
   height: auto;
   min-height: 39px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.home-page .slide-dots strong,
+.home-page .slide-dots .slide-label,
+.austis-page .slide-dots strong,
+.austis-page .slide-dots .slide-label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .home-page .slide-label,
@@ -9374,6 +9391,20 @@ html.has-media-parallax .gd-split figure > img {
   transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.hero-jump::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("assets/SVG/austis%20symbol.svg") 72% 42% / 118% auto no-repeat;
+  filter: brightness(0) invert(1);
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 42%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 42%, #000 100%);
+  pointer-events: none;
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .hero-jump-label {
   position: relative;
   z-index: 3;
@@ -9409,26 +9440,33 @@ html.has-media-parallax .gd-split figure > img {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hero-jump:hover,
-  .hero-jump:focus-visible {
+  a.hero-jump:hover,
+  a.hero-jump:focus-visible,
+  .hero-is-choreo.hero-stage-copy-detail a.hero-jump:hover,
+  .hero-is-choreo.hero-stage-copy-detail a.hero-jump:focus-visible {
     transform: translateY(-2px);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent),
-      -10px 8px 28px rgba(0, 0, 0, 0.14);
+      inset 0 1px 0 color-mix(in srgb, #fff 70%, var(--accent)),
+      -12px 0 28px rgba(0, 0, 0, 0.14);
   }
 
-  .hero-jump:hover::before,
-  .hero-jump:focus-visible::before {
+  a.hero-jump:hover::before,
+  a.hero-jump:focus-visible::before {
     opacity: 1;
   }
 
-  .hero-jump:hover .hero-jump-label,
-  .hero-jump:focus-visible .hero-jump-label {
-    transform: translateY(-2px);
+  a.hero-jump:hover::after,
+  a.hero-jump:focus-visible::after {
+    opacity: 0.1;
   }
 
-  .hero-jump:hover .hero-jump-mark,
-  .hero-jump:focus-visible .hero-jump-mark {
+  a.hero-jump:hover .hero-jump-label,
+  a.hero-jump:focus-visible .hero-jump-label {
+    transform: translateY(-3px);
+  }
+
+  a.hero-jump:hover .hero-jump-mark,
+  a.hero-jump:focus-visible .hero-jump-mark {
     transform: scale(1.08);
   }
 }
@@ -10986,9 +11024,9 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
      not down into .desktop-shell { overflow: hidden }. */
   top: auto;
   bottom: calc(var(--hero-overlay-height) - var(--hero-panel-bottom));
-  height: auto;
+  height: var(--hero-panel-height);
   min-height: var(--hero-panel-height);
-  max-height: none;
+  max-height: var(--hero-panel-height);
   overflow: hidden;
   align-items: stretch;
 }
@@ -11064,7 +11102,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 .austis-home .hero-copy-eyebrow {
   margin: 0;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.2;
@@ -11415,7 +11453,7 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   .austis-home .mobile-hero-panel .hero-copy-eyebrow {
     margin: 0;
     color: var(--ink);
-    font-size: 15px;
+    font-size: 12px;
     font-weight: 400;
     letter-spacing: 0;
     line-height: 1.2;
@@ -12573,14 +12611,26 @@ body.mobile-menu-open .back-to-top {
     display: grid;
     grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr);
     column-gap: clamp(40px, 4.8vw, 80px);
-    align-items: start;
+    align-items: stretch;
     justify-content: flex-start;
     overflow: visible;
     padding: calc(36px / var(--scale)) var(--home-inset-hero);
   }
 
   .austis-home .hero-copy-title {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: 0;
     min-width: min-content;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .austis-home .hero-copy-lead,
+  .austis-home .hero-copy-main .hero-copy-lead {
+    align-self: start;
   }
 
   .austis-home .hero-copy h1,
