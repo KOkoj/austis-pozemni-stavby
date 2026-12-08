@@ -16105,11 +16105,16 @@ dialog.lightbox:modal,
   text-decoration: none;
 }
 
+.home-page #spolecnost a.about-teaser-career h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .home-page #spolecnost a.about-teaser-career:hover h2,
 .home-page #spolecnost a.about-teaser-career:focus-visible h2 {
   color: #fff;
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.28em;
 }
 
 .home-page #spolecnost a.about-teaser-career:focus-visible {
