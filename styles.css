@@ -6015,32 +6015,24 @@ button.project-link {
   --hero-tail-height: calc(var(--hero-tail-visual) / var(--scale));
   --hero-bottom-gap: calc(clamp(20px, 3svh, 32px) / var(--scale));
   --hero-copy-pad-x: calc(var(--content-pad-x) / var(--scale));
-  --artboard-height: calc(var(--hero-screen-height) + var(--hero-tail-height));
-  --hero-overlay-height: var(--artboard-height);
-  --hero-bg-stack-height: calc(var(--hero-overlay-height) + var(--hero-bg-bleed));
-  --hero-panel-bottom: calc(var(--hero-screen-height) - var(--hero-bottom-gap));
-  --hero-panel-top: calc(var(--hero-panel-bottom) - var(--hero-panel-height));
-  --hero-window-height: calc(var(--hero-panel-top) - var(--hero-image-top));
-  --hero-gap-overlay-height: calc(var(--hero-overlay-height) - var(--hero-panel-bottom));
-  --hero-gap-dim: #4a4745;
-  --hero-left-line-height: calc(var(--hero-panel-bottom) - var(--hero-left-line-top));
-  --flow-pad-x: var(--content-pad-x);
-  --flow-pad-y: clamp(40px, 4.2vw, 56px);
-  --flow-gap: 40px;
-}
-
-/* Homepage keeps its tall artboard. The hero panel uses the same viewport
-   anchor as austis-as, and the sections below shift by the same amount. */
-.home-page {
-  --hero-screen-height: calc(100svh / var(--scale));
-  --hero-bottom-gap: calc(clamp(20px, 3svh, 32px) / var(--scale));
   --hero-panel-bottom: calc(var(--hero-screen-height) - var(--hero-bottom-gap));
   --hero-panel-top: calc(var(--hero-panel-bottom) - var(--hero-panel-height));
   --hero-window-height: calc(var(--hero-panel-top) - var(--hero-image-top));
   --hero-label-top: calc(var(--hero-panel-top) - 38px);
   --hero-overlay-height: calc(var(--hero-panel-bottom) + 120px);
   --hero-bg-stack-height: calc(var(--hero-overlay-height) + var(--hero-bg-bleed));
-  --hero-copy-pad-x: calc(var(--content-pad-x) / var(--scale));
+  --hero-gap-overlay-height: calc(var(--hero-overlay-height) - var(--hero-panel-bottom));
+  --hero-gap-dim: #4a4745;
+  --hero-left-line-height: calc(var(--hero-panel-bottom) - var(--hero-left-line-top));
+  --artboard-height: var(--hero-overlay-height);
+  --flow-pad-x: var(--content-pad-x);
+  --flow-pad-y: clamp(40px, 4.2vw, 56px);
+  --flow-gap: 40px;
+}
+
+/* Homepage keeps a tall leftover artboard for older absolute sections.
+   Hero metrics come from .flow-subpage so every page shares one source. */
+.home-page {
   --hero-anchor-shift: calc(var(--hero-panel-bottom) - (var(--header-offset) + 672px));
   --responsibility-top-base: calc(814px + var(--hero-anchor-shift));
   --services-top-base: calc(1421px + var(--responsibility-height-delta) + var(--hero-anchor-shift));
@@ -8349,7 +8341,7 @@ body.lightbox-open .mobile-nav-panel {
 }
 
 .flow-subpage .desktop-shell {
-  height: calc(100svh + var(--hero-tail-visual));
+  height: calc(var(--hero-overlay-height) * var(--scale));
 }
 
 .flow-subpage .hero {
@@ -11003,10 +10995,14 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 
 .austis-home .hero-copy-main,
 .austis-page .hero-copy-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   height: auto;
   max-height: none;
   min-height: 0;
   overflow: visible;
+  padding: calc(36px / var(--scale)) var(--home-inset-hero);
 }
 
 .austis-home .hero-jump,
@@ -11017,13 +11013,6 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   height: auto;
   flex-shrink: 0;
   align-self: stretch;
-}
-
-.austis-home .hero-copy-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: calc(36px / var(--scale)) var(--home-inset-hero);
 }
 
 .austis-home .hero-copy-title {
@@ -11037,14 +11026,6 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 .austis-page .hero-copy-main > * {
   position: relative;
   z-index: 1;
-}
-
-.austis-page .hero-copy-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 16px;
-  padding: 38px var(--hero-copy-pad-x, var(--content-pad-x)) 32px;
 }
 
 .austis-home .hero-copy h1,
@@ -11061,10 +11042,10 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
   display: block;
   margin: 0;
   color: var(--ink);
-  font-size: 32px;
+  font-size: 44px;
   font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-transform: none;
 }
 
@@ -11140,12 +11121,15 @@ html:not(.hero-precommit) body.home-page.austis-home.flow-subpage {
 }
 
 @media (min-width: 1025px) and (max-width: 1280px) {
-  .austis-home .hero-copy-main {
+  .austis-home .hero-copy-main,
+  .austis-page .hero-copy-main {
     padding: calc(32px / var(--scale)) var(--home-inset-hero);
   }
 
   .austis-home .hero-copy h1,
-  .austis-home .hero-copy h1:has(.hero-title-brand) {
+  .austis-home .hero-copy h1:has(.hero-title-brand),
+  .austis-page .hero-copy h1,
+  .flow-subpage .hero-copy h1 {
     font-size: clamp(32px, 2.9vw, 41px);
   }
 }
@@ -12603,7 +12587,9 @@ body.mobile-menu-open .back-to-top {
   }
 
   .austis-home .hero-copy-lead,
-  .austis-home .hero-copy-main .hero-copy-lead {
+  .austis-home .hero-copy-main .hero-copy-lead,
+  .austis-page .hero-copy-lead,
+  .austis-page .hero-copy-main .hero-copy-lead {
     margin: 0;
     max-width: 50ch;
     color: #3d3e42;
@@ -13353,16 +13339,6 @@ p, li, dd { text-wrap: pretty; }
   opacity: 1;
   transform: scale(1);
   transition: none;
-}
-/* Fable visual review 16.11.2026: shorter subpage heroes (not homepages).
-   Keep the title panel at the bottom of a shorter photo window; do not float it mid-photo. */
-.austis-page:not(.austis-stavebni-home):not(.austis-home):not(.home-page) {
-  --hero-screen-height: 520px;
-  --hero-panel-height: 156px;
-  --hero-tail-visual: 48px;
-}
-.austis-page:not(.austis-stavebni-home):not(.austis-home):not(.home-page) .desktop-shell {
-  height: calc(var(--artboard-height) * var(--scale));
 }
 /* Fable visual review 16.11.2026: realizace without a photo must not render as an empty dark box. */
 .realizace-card.is-text {
