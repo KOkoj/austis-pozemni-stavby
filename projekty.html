@@ -189,7 +189,7 @@
       })();
     </script>
     <link rel="preload" as="image" href="assets/photos/jahodarna-vranany-3.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=20261208v" />
+    <link rel="stylesheet" href="styles.css?v=20261208x" />
     <link rel="stylesheet" href="lenis.css?v=1.3.26" />
   </head>
   <body
@@ -340,22 +340,36 @@
       </div>
 
       <section id="v-realizaci" class="realizace-group flow-first" aria-labelledby="inprogress-title">
-        <div class="realizace-toolbar" role="region" aria-label="Řazení a filtr realizací">
-          <div class="realizace-chips" role="group" aria-label="Typ stavby">
-            <button type="button" class="realizace-chip is-active" data-filter="all" aria-pressed="true">Vše</button>
-            <button type="button" class="realizace-chip" data-filter="bytove" aria-pressed="false">Bytové</button>
-            <button type="button" class="realizace-chip" data-filter="komercni" aria-pressed="false">Komerční</button>
-            <button type="button" class="realizace-chip" data-filter="prumyslove" aria-pressed="false">Průmyslové / provozní</button>
-            <button type="button" class="realizace-chip" data-filter="verejne" aria-pressed="false">Veřejné</button>
-            <button type="button" class="realizace-chip" data-filter="ostatni" aria-pressed="false">Ostatní</button>
+        <div class="realizace-head">
+          <h2 id="inprogress-title">V realizaci</h2>
+          <div class="realizace-toolbar">
+            <div class="austis-dd" data-dd="filter">
+              <button type="button" class="austis-dd-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Typ stavby">
+                <span class="austis-dd-text">Vše</span>
+                <svg class="austis-dd-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <ul class="austis-dd-menu" role="listbox" hidden>
+                <li role="option" data-value="all" aria-selected="true">Vše</li>
+                <li role="option" data-value="bytove">Bytové</li>
+                <li role="option" data-value="komercni">Komerční</li>
+                <li role="option" data-value="prumyslove">Průmyslové / provozní</li>
+                <li role="option" data-value="verejne">Veřejné</li>
+                <li role="option" data-value="ostatni">Ostatní</li>
+              </ul>
+            </div>
+            <div class="austis-dd" data-dd="sort">
+              <button type="button" class="austis-dd-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Řazení">
+                <span class="austis-dd-text">Nejnovější</span>
+                <svg class="austis-dd-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <ul class="austis-dd-menu" role="listbox" hidden>
+                <li role="option" data-value="newest" aria-selected="true">Nejnovější</li>
+                <li role="option" data-value="oldest">Nejstarší</li>
+              </ul>
+            </div>
+            <p class="realizace-result-count" aria-live="polite"></p>
           </div>
-          <div class="realizace-chips realizace-sort" role="group" aria-label="Řazení">
-            <button type="button" class="realizace-chip is-active" data-sort="newest" aria-pressed="true">Nejnovější</button>
-            <button type="button" class="realizace-chip" data-sort="oldest" aria-pressed="false">Nejstarší</button>
-          </div>
-          <p class="realizace-result-count" aria-live="polite"></p>
         </div>
-        <h2 id="inprogress-title">V realizaci</h2>
         <div class="realizace-list">
         <article class="realizace-card" id="prodlouzena" data-type="bytove" data-year="2027" data-lightbox data-gallery='[{"src": "assets/photos/bd-prodlouzena-1.webp", "alt": "Bytový dům Prodloužená", "w": 2560, "h": 1920}]' tabindex="0" role="button" aria-label="Bytový dům Prodloužená – otevřít galerii">
           <div class="realizace-media"><img src="assets/photos/bd-prodlouzena-1.webp" alt="Bytový dům Prodloužená" width="2560" height="1920" loading="lazy" decoding="async" /></div>
@@ -398,12 +412,7 @@
         <div class="realizace-list">
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="melnik" data-type="ostatni" data-year="2025">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Parkoviště Mělník</h3>
@@ -416,12 +425,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="rokycanska" data-type="komercni" data-year="2025">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Rokycanská</h3>
@@ -445,12 +449,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-strecha" data-type="komercni" data-year="2024">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">T-Mobile rekonstrukce střechy a teras</h3>
@@ -477,12 +476,7 @@
         </article>
 <article class="realizace-card" data-lightbox tabindex="0" role="button" id="kostelec" data-type="bytove" data-year="2023">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Rodinný dům Kostelec nad Černými lesy</h3>
@@ -495,12 +489,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="bondy" data-type="komercni" data-year="2022">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Bondy</h3>
@@ -513,12 +502,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-plochy" data-type="komercni" data-year="2022">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">T-Mobile úpravy venkovních ploch</h3>
@@ -542,12 +526,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="olympia-teplice" data-type="komercni" data-year="2020">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Olympia Teplice</h3>
@@ -594,12 +573,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-opravy" data-type="komercni" data-year="2019">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">T-Mobile opravy střechy a teras</h3>
@@ -612,12 +586,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="olympia-mb" data-type="komercni" data-year="2019">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Olympia Mladá Boleslav</h3>
@@ -630,12 +599,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="nebusice" data-type="bytove" data-year="2019">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Rodinný dům Nebušice</h3>
@@ -648,12 +612,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="lidl-as" data-type="komercni" data-year="2018">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Lidl Aš</h3>
@@ -666,12 +625,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="lidl-chodov" data-type="komercni" data-year="2018">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Lidl Chodov</h3>
@@ -684,12 +638,7 @@
         </article>
         <article class="realizace-card" data-lightbox tabindex="0" role="button" id="radejovice" data-type="ostatni" data-year="2018">
           <div class="realizace-media is-placeholder" aria-hidden="true">
-          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
-            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
-          </svg>
+          <svg class="realizace-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
         </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Mostní konstrukce Radějovice Babice</h3>
@@ -757,6 +706,6 @@
       </footer>
     </main>
     <script src="lenis.min.js?v=1.3.26"></script>
-    <script src="script.js?v=20261208v"></script>
+    <script src="script.js?v=20261208x"></script>
   </body>
 </html>

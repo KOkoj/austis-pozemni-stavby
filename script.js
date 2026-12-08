@@ -1670,6 +1670,226 @@
     }
   }
 
+  function syncDropdownActive(dd) {
+    const menu = dd.querySelector(".austis-dd-menu");
+    if (!menu) {
+      return;
+    }
+    const active = menu.querySelector(".is-active") || menu.querySelector('[aria-selected="true"]');
+    if (active) {
+      if (!active.id) {
+        active.id = menu.id + "-" + (active.getAttribute("data-value") || "opt");
+      }
+      menu.setAttribute("aria-activedescendant", active.id);
+    } else {
+      menu.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function closeAustisDropdown(dd) {
+    dd.classList.remove("is-open");
+    const toggle = dd.querySelector(".austis-dd-toggle");
+    const menu = dd.querySelector(".austis-dd-menu");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "false");
+    }
+    if (menu) {
+      menu.hidden = true;
+      menu.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function openAustisDropdown(dd) {
+    document.querySelectorAll(".austis-dd.is-open").forEach((open) => {
+      if (open !== dd) {
+        closeAustisDropdown(open);
+      }
+    });
+    dd.classList.add("is-open");
+    const toggle = dd.querySelector(".austis-dd-toggle");
+    const menu = dd.querySelector(".austis-dd-menu");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "true");
+    }
+    if (menu) {
+      menu.hidden = false;
+      menu.setAttribute("tabindex", "-1");
+      const selected = menu.querySelector('[aria-selected="true"]') || menu.querySelector("[role='option']");
+      menu.querySelectorAll("[role='option']").forEach((el) => {
+        el.classList.toggle("is-active", el === selected);
+      });
+      syncDropdownActive(dd);
+      menu.focus();
+    }
+  }
+
+  function setDropdownValue(dd, value, label) {
+    const text = dd.querySelector(".austis-dd-text");
+    const menu = dd.querySelector(".austis-dd-menu");
+    if (text) {
+      text.textContent = label;
+    }
+    menu?.querySelectorAll("[role='option']").forEach((opt) => {
+      const on = opt.getAttribute("data-value") === value;
+      opt.setAttribute("aria-selected", on ? "true" : "false");
+      opt.classList.toggle("is-active", on);
+    });
+    const selectId = dd.getAttribute("data-dd-select");
+    if (selectId) {
+      const native = document.getElementById(selectId);
+      if (native) {
+        native.value = value;
+        native.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    dd.dispatchEvent(new CustomEvent("austis-dd-change", { bubbles: true, detail: { value, label } }));
+  }
+
+  function initAustisDropdowns() {
+    const dropdowns = Array.from(document.querySelectorAll("[data-dd]"));
+    if (!dropdowns.length) {
+      return;
+    }
+
+    dropdowns.forEach((dd, index) => {
+      const toggle = dd.querySelector(".austis-dd-toggle");
+      const menu = dd.querySelector(".austis-dd-menu");
+      if (!toggle || !menu) {
+        return;
+      }
+
+      if (!menu.id) {
+        menu.id = "austis-dd-menu-" + (dd.getAttribute("data-dd") || "m") + "-" + index;
+      }
+      toggle.setAttribute("aria-controls", menu.id);
+      menu.querySelectorAll("[role='option']").forEach((opt, optIndex) => {
+        if (!opt.id) {
+          opt.id = menu.id + "-opt-" + optIndex;
+        }
+      });
+
+      const options = () => Array.from(menu.querySelectorAll("[role='option']"));
+
+      function move(delta) {
+        const items = options();
+        if (!items.length) {
+          return;
+        }
+        let i = items.findIndex((el) => el.classList.contains("is-active"));
+        i = (i + delta + items.length) % items.length;
+        items.forEach((el) => el.classList.remove("is-active"));
+        items[i].classList.add("is-active");
+        syncDropdownActive(dd);
+      }
+
+      toggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (dd.classList.contains("is-open")) {
+          closeAustisDropdown(dd);
+        } else {
+          openAustisDropdown(dd);
+        }
+      });
+
+      toggle.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openAustisDropdown(dd);
+        }
+      });
+
+      menu.addEventListener("click", (event) => {
+        const opt = event.target.closest("[role='option']");
+        if (!opt) {
+          return;
+        }
+        setDropdownValue(dd, opt.getAttribute("data-value") || "", opt.textContent.trim());
+        closeAustisDropdown(dd);
+        toggle.focus();
+      });
+
+      menu.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          move(1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          move(-1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          const items = options();
+          items.forEach((el) => el.classList.remove("is-active"));
+          items[0]?.classList.add("is-active");
+        } else if (event.key === "End") {
+          event.preventDefault();
+          const items = options();
+          items.forEach((el) => el.classList.remove("is-active"));
+          items[items.length - 1]?.classList.add("is-active");
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          const active = menu.querySelector(".is-active") || menu.querySelector('[aria-selected="true"]');
+          if (active) {
+            setDropdownValue(dd, active.getAttribute("data-value") || "", active.textContent.trim());
+          }
+          closeAustisDropdown(dd);
+          toggle.focus();
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          closeAustisDropdown(dd);
+          toggle.focus();
+        }
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      dropdowns.forEach((dd) => {
+        if (!dd.contains(event.target)) {
+          closeAustisDropdown(dd);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        dropdowns.forEach((dd) => closeAustisDropdown(dd));
+      }
+    });
+  }
+
+  function initInquirySelects() {
+    const form = document.querySelector(".inquiry-form");
+    if (!form) {
+      return;
+    }
+
+    form.querySelectorAll("select").forEach((select) => {
+      if (select.closest(".austis-dd")) {
+        return;
+      }
+      const dd = document.createElement("div");
+      dd.className = "austis-dd austis-dd-field";
+      dd.setAttribute("data-dd", "select");
+      dd.setAttribute("data-dd-select", select.id);
+      const current = select.options[select.selectedIndex];
+      const label = current ? current.textContent : "";
+      const items = Array.from(select.options)
+        .map((opt) => {
+          const selected = opt.selected ? ' aria-selected="true"' : ' aria-selected="false"';
+          return `<li role="option" data-value="${opt.value.replace(/"/g, "&quot;")}"${selected}>${opt.textContent}</li>`;
+        })
+        .join("");
+      dd.innerHTML =
+        `<button type="button" class="austis-dd-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="${select.previousElementSibling?.textContent?.trim() || "Vyberte"}">` +
+        `<span class="austis-dd-text">${label}</span>` +
+        `<svg class="austis-dd-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
+        `</button><ul class="austis-dd-menu" role="listbox" hidden>${items}</ul>`;
+      select.classList.add("austis-native-select");
+      select.setAttribute("tabindex", "-1");
+      select.setAttribute("aria-hidden", "true");
+      select.after(dd);
+    });
+  }
+
   function initRealizaceFilters() {
     const toolbar = document.querySelector(".realizace-toolbar");
     if (!toolbar) {
@@ -1680,6 +1900,8 @@
     const lists = Array.from(document.querySelectorAll(".realizace-list"));
     const groups = Array.from(document.querySelectorAll(".realizace-group"));
     const countEl = toolbar.querySelector(".realizace-result-count");
+    const filterDd = toolbar.querySelector('[data-dd="filter"]');
+    const sortDd = toolbar.querySelector('[data-dd="sort"]');
     let filter = "all";
     let sort = "newest";
 
@@ -1727,30 +1949,12 @@
       }
     }
 
-    toolbar.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-filter], [data-sort]");
-      if (!button || !toolbar.contains(button)) {
-        return;
-      }
-
-      if (button.dataset.filter) {
-        filter = button.dataset.filter;
-        toolbar.querySelectorAll("[data-filter]").forEach((chip) => {
-          const on = chip === button;
-          chip.classList.toggle("is-active", on);
-          chip.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-      }
-
-      if (button.dataset.sort) {
-        sort = button.dataset.sort;
-        toolbar.querySelectorAll("[data-sort]").forEach((chip) => {
-          const on = chip === button;
-          chip.classList.toggle("is-active", on);
-          chip.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-      }
-
+    filterDd?.addEventListener("austis-dd-change", (event) => {
+      filter = event.detail.value;
+      apply();
+    });
+    sortDd?.addEventListener("austis-dd-change", (event) => {
+      sort = event.detail.value;
       apply();
     });
 
@@ -2752,7 +2956,7 @@
   }
 
   function initMediaParallax() {
-    const images = Array.from(document.querySelectorAll(".gd-split figure > img, .picked-media > img, .realizace-media > img")).filter((img) => {
+    const images = Array.from(document.querySelectorAll(".gd-split figure > img, .picked-media img, .realizace-media > img")).filter((img) => {
       const src = img.getAttribute("src") || "";
       return !src.endsWith(".svg");
     });
@@ -2939,6 +3143,8 @@
   initMidpageScrollReveal();
   initScrollNavShell();
   initLightbox();
+  initInquirySelects();
+  initAustisDropdowns();
   initRealizaceFilters();
   initInquiryHashScroll();
   initServicePrefill();
