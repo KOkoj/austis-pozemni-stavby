@@ -1670,6 +1670,93 @@
     }
   }
 
+  function initRealizaceFilters() {
+    const toolbar = document.querySelector(".realizace-toolbar");
+    if (!toolbar) {
+      return;
+    }
+
+    const cards = Array.from(document.querySelectorAll(".realizace-card[data-type]"));
+    const lists = Array.from(document.querySelectorAll(".realizace-list"));
+    const groups = Array.from(document.querySelectorAll(".realizace-group"));
+    const countEl = toolbar.querySelector(".realizace-result-count");
+    let filter = "all";
+    let sort = "newest";
+
+    function countLabel(n) {
+      if (n === 1) {
+        return "1 projekt";
+      }
+      if (n >= 2 && n <= 4) {
+        return n + " projekty";
+      }
+      return n + " projektů";
+    }
+
+    function apply() {
+      cards.forEach((card) => {
+        const match = filter === "all" || card.dataset.type === filter;
+        card.hidden = !match;
+        card.style.display = match ? "" : "none";
+      });
+
+      lists.forEach((list) => {
+        const items = Array.from(list.querySelectorAll(".realizace-card"));
+        items.sort((a, b) => {
+          const yearA = Number(a.dataset.year || 0);
+          const yearB = Number(b.dataset.year || 0);
+          return sort === "newest" ? yearB - yearA : yearA - yearB;
+        });
+        items.forEach((card) => list.appendChild(card));
+      });
+
+      groups.forEach((group) => {
+        if (group.querySelector(".realizace-toolbar")) {
+          group.hidden = false;
+          return;
+        }
+        const visible = Array.from(group.querySelectorAll(".realizace-card")).some(
+          (card) => !card.hidden
+        );
+        group.hidden = !visible;
+      });
+
+      if (countEl) {
+        const n = cards.filter((card) => !card.hidden).length;
+        countEl.textContent = countLabel(n);
+      }
+    }
+
+    toolbar.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter], [data-sort]");
+      if (!button || !toolbar.contains(button)) {
+        return;
+      }
+
+      if (button.dataset.filter) {
+        filter = button.dataset.filter;
+        toolbar.querySelectorAll("[data-filter]").forEach((chip) => {
+          const on = chip === button;
+          chip.classList.toggle("is-active", on);
+          chip.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      if (button.dataset.sort) {
+        sort = button.dataset.sort;
+        toolbar.querySelectorAll("[data-sort]").forEach((chip) => {
+          const on = chip === button;
+          chip.classList.toggle("is-active", on);
+          chip.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      apply();
+    });
+
+    apply();
+  }
+
   function initLightbox() {
     const galleries = Array.from(new Set([
       ...document.querySelectorAll(".realizace-card"),
@@ -2852,6 +2939,7 @@
   initMidpageScrollReveal();
   initScrollNavShell();
   initLightbox();
+  initRealizaceFilters();
   initInquiryHashScroll();
   initServicePrefill();
   initSmoothScroll();

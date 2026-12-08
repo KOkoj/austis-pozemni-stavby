@@ -14138,23 +14138,23 @@ p, li, dd { text-wrap: pretty; }
 
 @media (min-width: 1025px) {
   .austis-page .hero-copy-main {
-    display: grid;
-    grid-template-columns: minmax(min-content, 1fr) minmax(0, 1.05fr);
-    column-gap: clamp(32px, 4vw, 72px);
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
     justify-content: flex-start;
+    align-items: flex-start;
+    gap: 16px;
     overflow: visible;
-    padding: calc(32px / var(--scale)) var(--home-inset-hero);
+    padding: calc(36px / var(--scale)) var(--home-inset-hero) calc(28px / var(--scale));
   }
 
   .austis-page .hero-copy-title {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    align-self: stretch;
+    justify-content: flex-start;
+    align-self: start;
     min-width: 0;
     min-height: 0;
-    height: 100%;
+    height: auto;
   }
 
   .austis-page .hero-copy h1,
@@ -14182,9 +14182,9 @@ p, li, dd { text-wrap: pretty; }
     left: auto !important;
     right: auto !important;
     bottom: auto !important;
-    align-self: end;
+    align-self: start;
     margin: 0;
-    max-width: 36em;
+    max-width: 62ch;
     max-height: none;
     color: #3d3e42;
     font-size: 16px !important;
@@ -14211,19 +14211,26 @@ p, li, dd { text-wrap: pretty; }
   cursor: pointer;
 }
 
+.home-page .picked-media {
+  overflow: hidden;
+}
+
 .home-page .picked-media::after {
   content: "";
   display: block;
+  background: var(--red) url("assets/arrow-pillar.svg") center / 16px no-repeat;
+  opacity: 1;
+  transform: none;
 }
 
 .home-page .picked-card-link:hover .picked-media,
 .home-page .picked-card-link:focus-visible .picked-media {
-  transform: none;
+  transform: scale(1.05);
 }
 
 .home-page .picked-card-link:hover .picked-media img,
 .home-page .picked-card-link:focus-visible .picked-media img {
-  transform: scale(1.045);
+  transform: scale(1);
 }
 
 .picked-go {
@@ -14403,54 +14410,35 @@ html body .footer.site-footer small {
 .sluzby-page .sv-points {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px 40px;
+  gap: 8px 64px;
   margin: 0;
-  padding: 36px 48px 72px;
+  padding: 20px 48px 88px;
   list-style: none;
 }
 
 .sluzby-page .sv-point {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
   min-width: 0;
-  padding: 0;
+  padding: 28px 0 32px;
   border: 0;
+  border-top: 1px solid rgba(30, 30, 30, 0.1);
   background: transparent;
 }
 
-.sluzby-page .sv-point-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #ececec;
-}
-
-.sluzby-page .sv-point-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.sluzby-page .sv-point-media-icon {
-  display: grid;
-  place-items: center;
-  background: #f3f3f1;
-}
-
 .sluzby-page .sv-icon {
-  width: 32px;
-  height: 32px;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
   color: var(--red);
 }
 
-.sluzby-page .sv-point-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
 .sluzby-page .sv-point h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   margin: 0;
   color: var(--ink);
   font-size: 22px;
@@ -14460,7 +14448,7 @@ html body .footer.site-footer small {
 
 .sluzby-page .sv-point p {
   margin: 0;
-  max-width: 46ch;
+  max-width: 48ch;
   color: #46474a;
   font-size: 17px;
   font-weight: 400;
@@ -14468,8 +14456,19 @@ html body .footer.site-footer small {
   text-wrap: pretty;
 }
 
-.sluzby-page .sv-kinds .sv-point-copy h3 {
+.sluzby-page .sv-kinds {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding-top: 8px;
+}
+
+.sluzby-page .sv-kinds .sv-point {
+  padding: 22px 0;
+}
+
+.sluzby-page .sv-kinds .sv-point h3 {
   font-size: 20px;
+  font-weight: 400;
 }
 
 @media (max-width: 1024px) {
@@ -15061,6 +15060,290 @@ dialog.lightbox.is-text,
 
   .poptavka-page .inquiry-form fieldset,
   .inquiry-after-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ======================================================================
+   Feedback 2026-12-08: footer, realizace, společnost, kontakt, poptávka
+   ====================================================================== */
+
+html body .footer.site-footer {
+  --footer-heading: #d4d4d4;
+  --footer-link: #cfcfcf;
+  --footer-muted: #a3a3a3;
+  --footer-small: #9a9a9a;
+}
+
+.austis-home.subpage-body .footer,
+.austis-page.subpage-body .footer,
+html body .footer.site-footer {
+  margin-top: 120px;
+  padding-top: 32px;
+}
+
+html body .footer.site-footer h2,
+html body .footer.site-footer .footer-cta h2,
+.footer h2 {
+  color: var(--footer-heading);
+}
+
+html body .footer.site-footer p,
+html body .footer.site-footer .footer-cta p,
+.footer p {
+  color: var(--footer-muted);
+}
+
+html body .footer.site-footer p strong,
+html body .footer.site-footer .highlight,
+.footer p strong,
+.footer .highlight {
+  color: var(--footer-heading);
+  font-weight: 500;
+}
+
+html body .footer.site-footer a,
+.footer a,
+.footer-heading-link,
+.footer .footer-cta-contacts a {
+  color: var(--footer-link);
+}
+
+.footer-heading-link:hover,
+.footer-heading-link:focus-visible,
+.footer p a:hover,
+.footer p a:focus-visible,
+.footer .footer-cta-contacts a:hover,
+.footer .footer-cta-contacts a:focus-visible {
+  color: #e4e4e4;
+}
+
+html body .footer.site-footer .footer-links a,
+.footer .footer-links a {
+  color: var(--footer-link);
+}
+
+html body .footer.site-footer small,
+.footer small {
+  color: var(--footer-small);
+}
+
+.projekty-page .realizace-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  width: auto;
+  margin: 0 36px 20px;
+}
+
+.projekty-page .realizace-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.projekty-page .realizace-chip {
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(30, 30, 30, 0.18);
+  border-radius: 999px;
+  background: #fff;
+  color: #3d3e42;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.projekty-page .realizace-chip:hover,
+.projekty-page .realizace-chip:focus-visible {
+  border-color: var(--red);
+  color: var(--ink);
+}
+
+.projekty-page .realizace-chip:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.projekty-page .realizace-chip.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.projekty-page .realizace-result-count {
+  flex: 1 0 100%;
+  margin: 4px 0 0;
+  color: #56575b;
+  font-size: 14px;
+  font-weight: 400;
+  position: static;
+  background: none;
+}
+
+.projekty-page .realizace-group[hidden] {
+  display: none;
+}
+
+.projekty-page .realizace-card .realizace-media,
+.projekty-page .realizace-card .realizace-media.is-placeholder {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.projekty-page .realizace-card .realizace-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.projekty-page .realizace-card .realizace-media.is-placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, #f3ece8 0%, #e5d8d2 68%, #d9cbc4 100%);
+  color: var(--red);
+}
+
+.projekty-page .realizace-card .realizace-media.is-placeholder::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68%;
+  height: 1px;
+  background: rgba(147, 44, 56, 0.28);
+}
+
+.projekty-page .realizace-mark {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 54px;
+  margin-bottom: 8%;
+}
+
+.o-spolecnosti-page .about-prose.flow-first {
+  margin-top: 8px;
+  padding: 104px var(--flow-pad-x, 48px) 96px;
+}
+
+html body.o-spolecnosti-page main .about-prose.flow-first > p,
+.o-spolecnosti-page .about-prose.flow-first > p {
+  max-width: 62ch;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+.career-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0;
+}
+
+.career-band-copy {
+  padding: 48px 40px 52px 48px;
+}
+
+.career-band-copy h2 {
+  margin: 0 0 14px;
+}
+
+.career-band-copy > p:first-of-type {
+  max-width: 42ch;
+}
+
+.career-band-media {
+  position: relative;
+  min-height: 280px;
+}
+
+.career-band-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kontakt-page .contact-steps-section .contact-steps {
+  gap: 8px;
+}
+
+.kontakt-page .contact-steps li {
+  padding: 28px 0 32px;
+}
+
+.kontakt-page .contact-steps li h3,
+.kontakt-page .contact-steps-section h3 {
+  margin: 0 0 10px;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0;
+}
+
+.kontakt-page .contact-step-num {
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.45;
+}
+
+.poptavka-page .inquiry-section {
+  align-items: center;
+}
+
+.poptavka-page .inquiry-lead,
+.poptavka-page .inquiry-form,
+.poptavka-page .inquiry-after {
+  width: 100%;
+  max-width: 740px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.poptavka-page .inquiry-form fieldset {
+  grid-template-columns: 1fr;
+}
+
+.poptavka-page .inquiry-field,
+.poptavka-page .inquiry-field--full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1024px) {
+  .projekty-page .realizace-toolbar {
+    margin: 0 24px 16px;
+  }
+
+  .career-band {
+    grid-template-columns: 1fr;
+  }
+
+  .career-band-copy {
+    padding: 36px 24px 28px;
+  }
+
+  .career-band-media {
+    min-height: 220px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .career-roles {
     grid-template-columns: 1fr;
   }
 }

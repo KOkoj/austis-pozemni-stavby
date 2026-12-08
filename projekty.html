@@ -189,7 +189,7 @@
       })();
     </script>
     <link rel="preload" as="image" href="assets/photos/jahodarna-vranany-3.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css?v=20261208u" />
+    <link rel="stylesheet" href="styles.css?v=20261208v" />
     <link rel="stylesheet" href="lenis.css?v=1.3.26" />
   </head>
   <body
@@ -340,10 +340,25 @@
       </div>
 
       <section id="v-realizaci" class="realizace-group flow-first" aria-labelledby="inprogress-title">
+        <div class="realizace-toolbar" role="region" aria-label="Řazení a filtr realizací">
+          <div class="realizace-chips" role="group" aria-label="Typ stavby">
+            <button type="button" class="realizace-chip is-active" data-filter="all" aria-pressed="true">Vše</button>
+            <button type="button" class="realizace-chip" data-filter="bytove" aria-pressed="false">Bytové</button>
+            <button type="button" class="realizace-chip" data-filter="komercni" aria-pressed="false">Komerční</button>
+            <button type="button" class="realizace-chip" data-filter="prumyslove" aria-pressed="false">Průmyslové / provozní</button>
+            <button type="button" class="realizace-chip" data-filter="verejne" aria-pressed="false">Veřejné</button>
+            <button type="button" class="realizace-chip" data-filter="ostatni" aria-pressed="false">Ostatní</button>
+          </div>
+          <div class="realizace-chips realizace-sort" role="group" aria-label="Řazení">
+            <button type="button" class="realizace-chip is-active" data-sort="newest" aria-pressed="true">Nejnovější</button>
+            <button type="button" class="realizace-chip" data-sort="oldest" aria-pressed="false">Nejstarší</button>
+          </div>
+          <p class="realizace-result-count" aria-live="polite"></p>
+        </div>
         <h2 id="inprogress-title">V realizaci</h2>
         <div class="realizace-list">
-        <article class="realizace-card" id="prodlouzena" data-lightbox data-gallery='[{"src": "assets/photos/bd-prodlouzena-1.webp", "alt": "Bytový dům Prodloužená", "w": 2560, "h": 1920}]' tabindex="0" role="button" aria-label="Bytový dům Prodloužená – otevřít galerii">
-          <div class="realizace-media is-small-slot"><img src="assets/photos/bd-prodlouzena-1.webp" alt="Bytový dům Prodloužená" width="2560" height="1920" loading="lazy" decoding="async" /></div>
+        <article class="realizace-card" id="prodlouzena" data-type="bytove" data-year="2027" data-lightbox data-gallery='[{"src": "assets/photos/bd-prodlouzena-1.webp", "alt": "Bytový dům Prodloužená", "w": 2560, "h": 1920}]' tabindex="0" role="button" aria-label="Bytový dům Prodloužená – otevřít galerii">
+          <div class="realizace-media"><img src="assets/photos/bd-prodlouzena-1.webp" alt="Bytový dům Prodloužená" width="2560" height="1920" loading="lazy" decoding="async" /></div>
           <div class="realizace-body">
             <h3 class="realizace-title">Bytový dům Prodloužená</h3>
             <p class="realizace-desc">Novostavba čtyřpatrového bytového domu.</p>
@@ -353,8 +368,8 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" id="seibert" data-lightbox data-gallery='[{"src": "assets/photos/seibertovy-vyhledy-3.webp", "alt": "Chata Seibert", "w": 2560, "h": 1920}]' tabindex="0" role="button" aria-label="Chata Seibert – otevřít galerii">
-          <div class="realizace-media is-small-slot"><img src="assets/photos/seibertovy-vyhledy-3.webp" alt="Chata Seibert" width="2560" height="1920" loading="lazy" decoding="async" /></div>
+        <article class="realizace-card" id="seibert" data-type="ostatni" data-year="2027" data-lightbox data-gallery='[{"src": "assets/photos/seibertovy-vyhledy-3.webp", "alt": "Chata Seibert", "w": 2560, "h": 1920}]' tabindex="0" role="button" aria-label="Chata Seibert – otevřít galerii">
+          <div class="realizace-media"><img src="assets/photos/seibertovy-vyhledy-3.webp" alt="Chata Seibert" width="2560" height="1920" loading="lazy" decoding="async" /></div>
           <div class="realizace-body">
             <h3 class="realizace-title">Chata Seibert</h3>
             <p class="realizace-desc">Nástavba, přístavba a celkové stavební úpravy původního rekreačního objektu.</p>
@@ -364,8 +379,8 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" id="roztoky" data-lightbox data-gallery='[{"src": "assets/photos/rd-roztoky-1.webp", "alt": "Rodinný dům Roztoky", "w": 544, "h": 302}]' tabindex="0" role="button" aria-label="Rodinný dům Roztoky – otevřít galerii">
-          <div class="realizace-media is-small-slot"><img src="assets/photos/rd-roztoky-1.webp" alt="Rodinný dům Roztoky" width="544" height="302" loading="lazy" decoding="async" /></div>
+        <article class="realizace-card" id="roztoky" data-type="bytove" data-year="2026" data-lightbox data-gallery='[{"src": "assets/photos/rd-roztoky-1.webp", "alt": "Rodinný dům Roztoky", "w": 544, "h": 302}]' tabindex="0" role="button" aria-label="Rodinný dům Roztoky – otevřít galerii">
+          <div class="realizace-media"><img src="assets/photos/rd-roztoky-1.webp" alt="Rodinný dům Roztoky" width="544" height="302" loading="lazy" decoding="async" /></div>
           <div class="realizace-body">
             <h3 class="realizace-title">Rodinný dům Roztoky</h3>
             <p class="realizace-desc">Novostavba rodinného domu.</p>
@@ -381,8 +396,15 @@
       <section id="dokoncene" class="realizace-group" aria-labelledby="done-title">
         <h2 id="done-title">Dokončené projekty</h2>
         <div class="realizace-list">
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="melnik">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="melnik" data-type="ostatni" data-year="2025">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Parkoviště Mělník</h3>
             <p class="realizace-desc">Novostavba parkoviště s infrastrukturou a sadovými úpravami.</p>
@@ -392,8 +414,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="rokycanska">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="rokycanska" data-type="komercni" data-year="2025">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Rokycanská</h3>
             <p class="realizace-desc">Rekonstrukce střešního parkoviště obchodního centra.</p>
@@ -403,8 +432,8 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" id="pribram" data-lightbox data-gallery='[{"src": "assets/photos/retail-park-pribram-1.webp", "alt": "Retail Park Příbram", "w": 800, "h": 533}]' tabindex="0" role="button" aria-label="Retail Park Příbram – otevřít galerii">
-          <div class="realizace-media is-small-slot"><img src="assets/photos/retail-park-pribram-1.webp" alt="Retail Park Příbram" width="800" height="533" loading="lazy" decoding="async" /></div>
+        <article class="realizace-card" id="pribram" data-type="komercni" data-year="2025" data-lightbox data-gallery='[{"src": "assets/photos/retail-park-pribram-1.webp", "alt": "Retail Park Příbram", "w": 800, "h": 533}]' tabindex="0" role="button" aria-label="Retail Park Příbram – otevřít galerii">
+          <div class="realizace-media"><img src="assets/photos/retail-park-pribram-1.webp" alt="Retail Park Příbram" width="800" height="533" loading="lazy" decoding="async" /></div>
           <div class="realizace-body">
             <h3 class="realizace-title">Retail Park Příbram</h3>
             <p class="realizace-desc">Stavební úpravy dispozic, technologií, fasád, střech a zpevněných ploch.</p>
@@ -414,8 +443,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-strecha">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-strecha" data-type="komercni" data-year="2024">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">T-Mobile rekonstrukce střechy a teras</h3>
             <p class="realizace-desc">Rekonstrukce střešního pláště a teras.</p>
@@ -425,7 +461,7 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" id="liberec" data-lightbox data-gallery='[{"src": "assets/photos/agrotechnology-park-liberec-4.webp", "alt": "Agrotechnology park Liberec", "w": 2400, "h": 1797}, {"src": "assets/photos/agrotechnology-park-liberec-1.webp", "alt": "Agrotechnology park Liberec hala B", "w": 1000, "h": 749}, {"src": "assets/photos/agrotechnology-park-liberec-2.webp", "alt": "Agrotechnology park Liberec hala C", "w": 1000, "h": 749}, {"src": "assets/photos/agrotechnology-park-liberec-3.webp", "alt": "Agrotechnology park Liberec hala A", "w": 1000, "h": 749}]' tabindex="0" role="button" aria-label="Agrotechnology park Liberec – otevřít detail">
+        <article class="realizace-card" id="liberec" data-type="prumyslove" data-year="2023" data-lightbox data-gallery='[{"src": "assets/photos/agrotechnology-park-liberec-4.webp", "alt": "Agrotechnology park Liberec", "w": 2400, "h": 1797}, {"src": "assets/photos/agrotechnology-park-liberec-1.webp", "alt": "Agrotechnology park Liberec hala B", "w": 1000, "h": 749}, {"src": "assets/photos/agrotechnology-park-liberec-2.webp", "alt": "Agrotechnology park Liberec hala C", "w": 1000, "h": 749}, {"src": "assets/photos/agrotechnology-park-liberec-3.webp", "alt": "Agrotechnology park Liberec hala A", "w": 1000, "h": 749}]' tabindex="0" role="button" aria-label="Agrotechnology park Liberec – otevřít detail">
           <span id="liberec-a"></span>
           <span id="liberec-b"></span>
           <span id="liberec-c"></span>
@@ -439,8 +475,15 @@
             </dl>
           </div>
         </article>
-<article class="realizace-card" data-lightbox tabindex="0" role="button" id="kostelec">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+<article class="realizace-card" data-lightbox tabindex="0" role="button" id="kostelec" data-type="bytove" data-year="2023">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Rodinný dům Kostelec nad Černými lesy</h3>
             <p class="realizace-desc">Novostavba rodinného domu.</p>
@@ -450,8 +493,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="bondy">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="bondy" data-type="komercni" data-year="2022">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Bondy</h3>
             <p class="realizace-desc">Rekonstrukce parkoviště, ramp, můstků a nosných konstrukcí.</p>
@@ -461,8 +511,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-plochy">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-plochy" data-type="komercni" data-year="2022">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">T-Mobile úpravy venkovních ploch</h3>
             <p class="realizace-desc">Rekonstrukce zpevněných ploch a zámečnických konstrukcí.</p>
@@ -472,8 +529,8 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" id="novodvorska" data-lightbox data-gallery='[{"src": "assets/photos/oc-novodvorska-2.webp", "alt": "OC Novodvorská Plaza", "w": 1920, "h": 2560}]' tabindex="0" role="button" aria-label="OC Novodvorská Plaza – otevřít galerii">
-          <div class="realizace-media is-small-slot"><img src="assets/photos/oc-novodvorska-2.webp" alt="OC Novodvorská Plaza" width="1920" height="2560" loading="lazy" decoding="async" /></div>
+        <article class="realizace-card" id="novodvorska" data-type="komercni" data-year="2020" data-lightbox data-gallery='[{"src": "assets/photos/oc-novodvorska-2.webp", "alt": "OC Novodvorská Plaza", "w": 1920, "h": 2560}]' tabindex="0" role="button" aria-label="OC Novodvorská Plaza – otevřít galerii">
+          <div class="realizace-media"><img src="assets/photos/oc-novodvorska-2.webp" alt="OC Novodvorská Plaza" width="1920" height="2560" loading="lazy" decoding="async" /></div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Novodvorská Plaza</h3>
             <p class="realizace-desc">Rekonstrukce obchodního centra včetně eskalátoru, sociálního zázemí a fasády.</p>
@@ -483,8 +540,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="olympia-teplice">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="olympia-teplice" data-type="komercni" data-year="2020">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Olympia Teplice</h3>
             <p class="realizace-desc">Rekonstrukce části vnitřních a&nbsp;venkovních prostor obchodního centra.</p>
@@ -494,7 +558,7 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" id="vranany" data-lightbox data-gallery='[{"src": "assets/photos/jahodarna-vranany-3.webp", "alt": "Jahodárna Vraňany. Foto: Ing. arch. Jan Lapčík, FUSIONarchitects s.r.o.", "w": 2560, "h": 1151}]' tabindex="0" role="button" aria-label="Jahodárna Vraňany – otevřít galerii">
+        <article class="realizace-card" id="vranany" data-type="ostatni" data-year="2021" data-lightbox data-gallery='[{"src": "assets/photos/jahodarna-vranany-3.webp", "alt": "Jahodárna Vraňany. Foto: Ing. arch. Jan Lapčík, FUSIONarchitects s.r.o.", "w": 2560, "h": 1151}]' tabindex="0" role="button" aria-label="Jahodárna Vraňany – otevřít galerii">
           <div class="realizace-media"><img src="assets/photos/jahodarna-vranany-3.webp" alt="Jahodárna Vraňany. Foto: Ing. arch. Jan Lapčík, FUSIONarchitects s.r.o." width="2560" height="1151" loading="lazy" decoding="async" /></div>
           <div class="realizace-body">
             <h3 class="realizace-title">Jahodárna Vraňany</h3>
@@ -506,7 +570,7 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" id="botanicka" data-lightbox data-gallery='[{"src": "assets/photos/botanicka-zahrada-3.webp", "alt": "Jižní vstup do Botanické zahrady", "w": 1919, "h": 1280}]' tabindex="0" role="button" aria-label="Jižní vstup do Botanické zahrady – otevřít galerii">
+        <article class="realizace-card" id="botanicka" data-type="verejne" data-year="2020" data-lightbox data-gallery='[{"src": "assets/photos/botanicka-zahrada-3.webp", "alt": "Jižní vstup do Botanické zahrady", "w": 1919, "h": 1280}]' tabindex="0" role="button" aria-label="Jižní vstup do Botanické zahrady – otevřít galerii">
           <div class="realizace-media"><img src="assets/photos/botanicka-zahrada-3.webp" alt="Jižní vstup do Botanické zahrady" width="1919" height="1280" loading="lazy" decoding="async" /></div>
           <div class="realizace-body">
             <h3 class="realizace-title">Jižní vstup do Botanické zahrady</h3>
@@ -517,8 +581,8 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" id="vinice" data-lightbox data-gallery='[{"src": "assets/photos/bd-u-vinice-2.webp", "alt": "Bytový dům U Vinice", "w": 1600, "h": 777}]' tabindex="0" role="button" aria-label="Bytový dům U Vinice – otevřít galerii">
-          <div class="realizace-media is-small-slot"><img src="assets/photos/bd-u-vinice-2.webp" alt="Bytový dům U Vinice" width="1600" height="777" loading="lazy" decoding="async" /></div>
+        <article class="realizace-card" id="vinice" data-type="bytove" data-year="2020" data-lightbox data-gallery='[{"src": "assets/photos/bd-u-vinice-2.webp", "alt": "Bytový dům U Vinice", "w": 1600, "h": 777}]' tabindex="0" role="button" aria-label="Bytový dům U Vinice – otevřít galerii">
+          <div class="realizace-media"><img src="assets/photos/bd-u-vinice-2.webp" alt="Bytový dům U Vinice" width="1600" height="777" loading="lazy" decoding="async" /></div>
           <div class="realizace-body">
             <h3 class="realizace-title">Bytový dům U Vinice</h3>
             <p class="realizace-desc">Novostavba bytového domu.</p>
@@ -528,8 +592,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-opravy">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="tmobile-opravy" data-type="komercni" data-year="2019">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">T-Mobile opravy střechy a teras</h3>
             <p class="realizace-desc">Rekonstrukce střešního pláště prvního nadzemního podlaží a vybraných teras.</p>
@@ -539,8 +610,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="olympia-mb">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="olympia-mb" data-type="komercni" data-year="2019">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">OC Olympia Mladá Boleslav</h3>
             <p class="realizace-desc">Rekonstrukce obchodního centra včetně nájemních jednotek, vstupu a fasád.</p>
@@ -550,8 +628,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="nebusice">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="nebusice" data-type="bytove" data-year="2019">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Rodinný dům Nebušice</h3>
             <p class="realizace-desc">Rekonstrukce rodinného domu.</p>
@@ -561,8 +646,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="lidl-as">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="lidl-as" data-type="komercni" data-year="2018">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Lidl Aš</h3>
             <p class="realizace-desc">Přístavba a&nbsp;stavební úpravy prodejny a&nbsp;parkoviště za provozu.</p>
@@ -572,8 +664,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="lidl-chodov">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="lidl-chodov" data-type="komercni" data-year="2018">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Lidl Chodov</h3>
             <p class="realizace-desc">Přístavba pekárny a výkupu lahví za provozu prodejny.</p>
@@ -583,8 +682,15 @@
             </dl>
           </div>
         </article>
-        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="radejovice">
-          <div class="realizace-media is-placeholder" aria-hidden="true"></div>
+        <article class="realizace-card" data-lightbox tabindex="0" role="button" id="radejovice" data-type="ostatni" data-year="2018">
+          <div class="realizace-media is-placeholder" aria-hidden="true">
+          <svg class="realizace-mark" viewBox="0 0 64 48" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+            <path d="M18 38V22l14-10 14 10v16" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M29 38v-9h6v9" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="24" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+            <rect x="34" y="25" width="6" height="5" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
           <div class="realizace-body">
             <h3 class="realizace-title">Mostní konstrukce Radějovice Babice</h3>
             <p class="realizace-desc">Rekonstrukce mostních konstrukcí.</p>
@@ -595,14 +701,6 @@
           </div>
         </article>
         </div>
-      </section>
-
-      <section class="austis-cta" aria-labelledby="projekty-cta-title">
-        <div class="austis-cta-copy">
-          <h2 id="projekty-cta-title">Připravujete podobný projekt</h2>
-          <p>Napište nám, co plánujete a v jaké fázi přípravy se nacházíte. Projdeme zadání a domluvíme další kroky.</p>
-        </div>
-        <a class="btn btn-red" href="poptavka.html#poptavka-form"><span class="btn-label">Poptat spolupráci</span></a>
       </section>
 
       <dialog class="lightbox" id="lightbox" aria-label="Detail realizace">
@@ -659,6 +757,6 @@
       </footer>
     </main>
     <script src="lenis.min.js?v=1.3.26"></script>
-    <script src="script.js?v=20261208u"></script>
+    <script src="script.js?v=20261208v"></script>
   </body>
 </html>
