@@ -7443,6 +7443,7 @@ dialog.lightbox[open],
 dialog.lightbox:modal,
 .lightbox.is-open {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
@@ -14721,8 +14722,8 @@ html body .footer.site-footer small {
   display: none;
 }
 
-dialog.lightbox.is-text,
-.lightbox.is-text {
+dialog.lightbox.is-text[open],
+.lightbox.is-text.is-open {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15868,18 +15869,16 @@ html body .footer.site-footer small,
 dialog.lightbox[open],
 dialog.lightbox:modal,
 .lightbox.is-open {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.55fr);
-  grid-template-rows: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-items: start;
-  gap: 28px 56px;
-  padding: 72px clamp(48px, 6vw, 88px) 48px;
+  justify-content: center;
+  gap: 28px;
+  padding: 72px clamp(64px, 7vw, 96px) 56px;
   overflow: auto;
 }
 
 .lightbox-stage {
-  grid-column: 1;
   width: fit-content;
   max-width: 100%;
   align-items: flex-start;
@@ -15888,7 +15887,7 @@ dialog.lightbox:modal,
 
 .lightbox-img {
   display: block;
-  max-height: calc(100vh - 220px);
+  max-height: min(72vh, calc(100vh - 240px));
 }
 
 .lightbox-caption {
@@ -15914,10 +15913,9 @@ dialog.lightbox:modal,
 }
 
 .lightbox-info {
-  grid-column: 2;
-  width: auto;
-  max-width: 38ch;
-  margin: 0;
+  width: min(920px, calc(100% - 48px));
+  max-width: min(920px, 100%);
+  margin: 0 auto;
   padding: 0;
   color: #fff;
 }
@@ -15975,23 +15973,25 @@ dialog.lightbox:modal,
   dialog.lightbox[open],
   dialog.lightbox:modal,
   .lightbox.is-open {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    align-content: center;
-    justify-items: stretch;
-    gap: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 20px;
     padding: 64px 20px 28px;
   }
 
   .lightbox-stage,
   .lightbox-info {
-    grid-column: 1;
     max-width: 100%;
     width: 100%;
   }
 
   .lightbox-img {
-    max-height: min(58vh, calc(100vh - 260px));
+    max-height: min(48vh, calc(100vh - 280px));
+  }
+
+  .lightbox-nav {
+    top: 28vh;
   }
 
   .lightbox-stage {
@@ -16167,5 +16167,186 @@ dialog.lightbox:modal,
   .home-page #spolecnost .about-teaser-copy p:not(.about-group-strip),
   .home-page #spolecnost .about-teaser-career p {
     max-width: none;
+  }
+}
+
+/* ---- QA 8. 12. ---- */
+:root {
+  --h2-section: clamp(28px, 2.8vw, 40.32px);
+}
+
+.inquiry-status,
+.inquiry-field,
+.inquiry-consent {
+  scroll-margin-top: 80px;
+}
+
+.inquiry-status.is-notice {
+  background: #f3f3f3;
+  color: #1e1e1e;
+}
+
+.home-page .slide-dots strong,
+.home-page .slide-dots .slide-label,
+.austis-page .slide-dots strong,
+.austis-page .slide-dots .slide-label,
+.flow-subpage .slide-dots strong,
+.flow-subpage .slide-dots .slide-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kontakt-page .contact-steps-section {
+  padding-bottom: 0;
+}
+
+.kontakt-page .contact-steps-section .contact-steps {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.kontakt-page .contact-steps li,
+.kontakt-page .contact-steps li:first-child,
+.kontakt-page .contact-steps li:last-child {
+  padding: 28px var(--flow-pad-x, 36px) 32px !important;
+}
+
+.kontakt-page .contact-step-num {
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+  color: #b9babd;
+  opacity: 1;
+  letter-spacing: 0;
+}
+
+.home-page #spoluprace .contact-steps-head {
+  padding: 36px var(--flow-pad-x, 36px) 20px;
+}
+
+.home-page #spoluprace .contact-steps {
+  padding: 8px var(--flow-pad-x, 36px) 48px;
+}
+
+.home-page #spoluprace .contact-steps::before {
+  left: var(--flow-pad-x, 36px);
+  right: var(--flow-pad-x, 36px);
+}
+
+main section > h2,
+main .picked-head h2,
+main .contact-steps-head h2,
+main .sv-head h2,
+main .inquiry-lead h2,
+main .about-intro-copy h2,
+main .career-band h2,
+main .about-teaser h2,
+main .trio > h2,
+main .about-prose > h2,
+.home-page #spoluprace .contact-steps-head h2,
+.sluzby-page .sv-head h2,
+.poptavka-page .inquiry-lead h2,
+.o-spolecnosti-page .about-prose h2,
+.o-spolecnosti-page .trio > h2 {
+  font-size: var(--h2-section);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.austis-sites h2,
+.o-spolecnosti-page .austis-sites h2 {
+  font-size: 22px;
+}
+
+html body .footer.site-footer h2 {
+  font-size: 24px;
+}
+
+.hero .logo:focus-visible,
+.header .logo:focus-visible,
+.header .btn:focus-visible,
+.hero .btn:focus-visible,
+.scroll-nav-inner .subpage-header .btn:focus-visible,
+.scroll-nav-inner .subpage-header .btn-red:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+html body .footer.site-footer .footer-links li,
+.footer .footer-links li,
+.footer .footer-links a {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.footer-links li {
+  padding: 4px 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.hero .nav,
+.header .nav,
+.nav {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero .nav a,
+.header .nav a,
+.nav a {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+
+@media (max-width: 600px) {
+  .home-page,
+  .flow-subpage {
+    --page-gutter: 16px;
+    --flow-pad-x: 20px;
+  }
+
+  .picked-section,
+  .home-page .picked-section,
+  .about-teaser,
+  .about-prose,
+  .realizace-group,
+  .austis-cta,
+  .service-list,
+  .contact-steps-section,
+  .contact-detail,
+  .inquiry-section,
+  .trio,
+  .career-band,
+  .about-intro,
+  .o-spolecnosti-page .about-intro.flow-first,
+  .austis-sites {
+    width: calc(100% - 32px) !important;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sluzby-page .sv-head,
+  .poptavka-page .inquiry-lead,
+  .poptavka-page .inquiry-form,
+  .career-band,
+  .austis-sites {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }

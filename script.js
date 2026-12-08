@@ -2743,8 +2743,25 @@
       status.hidden = false;
       status.classList.toggle("is-success", kind === "success");
       status.classList.toggle("is-error", kind === "error");
+      status.classList.toggle("is-notice", kind === "notice");
       status.textContent = message;
-      status.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      status.scrollIntoView({ block: "start", behavior: "smooth" });
+    };
+
+    const clearInvalid = () => {
+      form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+      form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    };
+
+    const markInvalid = (field) => {
+      field?.closest(".inquiry-field, .inquiry-consent")?.classList.add("is-invalid");
+      field?.setAttribute("aria-invalid", "true");
+    };
+
+    const focusFirstInvalid = () => {
+      const first = form.querySelector(".is-invalid input, .is-invalid textarea, .is-invalid select");
+      first?.focus({ preventScroll: false });
+      return first;
     };
 
     const requiredFor = (stepEl) => {
@@ -2764,14 +2781,14 @@
     };
 
     const validateStep = (stepEl) => {
-      form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+      clearInvalid();
       const failed = requiredFor(stepEl).filter(([ok]) => !ok);
       if (!failed.length) {
         if (status) status.hidden = true;
         return true;
       }
-      failed.forEach(([, field]) => field?.closest(".inquiry-field, .inquiry-consent")?.classList.add("is-invalid"));
-      failed[0][1]?.focus();
+      failed.forEach(([, field]) => markInvalid(field));
+      focusFirstInvalid();
       showStatus("error", failed[0][2]);
       return false;
     };
@@ -2834,7 +2851,7 @@
           return;
         }
       }
-      form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+      clearInvalid();
       const data = new FormData(form);
       const name = String(data.get("name") || "").trim();
       const email = String(data.get("email") || "").trim();
@@ -2847,22 +2864,24 @@
       const message = String(data.get("message") || "").trim();
       const consent = Boolean(form.querySelector("[name='consent']")?.checked);
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      const failMessage = "Poptávku se nepodařilo odeslat. Zkuste to prosím znovu, případně nám napište na zakazky@austis.cz nebo zavolejte na +420 721 071 189.";
+      const phoneOk = !phone || /^[+\d][\d\s()./-]{5,}$/.test(phone);
+      const failMessage = "Poptávku z webu nelze automaticky doručit. Napište nám na zakazky@austis.cz nebo zavolejte na +420 721 071 189.";
       const checks = [
-        [name, form.querySelector("#name")],
-        [emailOk, form.querySelector("#email")],
-        [message, form.querySelector("#message")],
-        [consent, form.querySelector("[name='consent']")],
+        [Boolean(message), form.querySelector("#message"), "Vyplňte prosím všechna povinná pole."],
+        [Boolean(name), form.querySelector("#name"), "Vyplňte prosím všechna povinná pole."],
+        [emailOk, form.querySelector("#email"), email ? "Zadejte platný e-mail." : "Vyplňte prosím všechna povinná pole."],
+        [phoneOk, form.querySelector("#phone"), "Zadejte platné telefonní číslo."],
+        [consent, form.querySelector("[name='consent']"), "Potvrďte souhlas se zpracováním osobních údajů."],
       ];
-      const invalid = checks.filter(([ok]) => !ok).map(([, field]) => field);
+      const invalid = checks.filter(([ok]) => !ok);
       if (invalid.length) {
-        invalid.forEach((field) => field?.closest(".inquiry-field, .inquiry-consent")?.classList.add("is-invalid"));
+        invalid.forEach(([, field]) => markInvalid(field));
         if (isMulti) {
-          const firstInvalidStep = Number(invalid[0]?.closest(".inquiry-step")?.dataset.step) || 3;
+          const firstInvalidStep = Number(invalid[0]?.[1]?.closest(".inquiry-step")?.dataset.step) || 3;
           goTo(firstInvalidStep, { validate: false });
         }
-        invalid[0]?.focus();
-        showStatus("error", email && !emailOk ? "Zadejte platný e-mail." : "Vyplňte prosím všechna povinná pole.");
+        focusFirstInvalid();
+        showStatus("error", invalid[0][2]);
         return;
       }
       const realizaceLabel = form.querySelector("#typ-realizace")?.selectedOptions?.[0]?.textContent?.trim() || typRealizace;
@@ -2881,10 +2900,11 @@
       ].filter(Boolean).join("\n");
       const href = `mailto:zakazky@austis.cz?subject=${encodeURIComponent("Poptávka z webu AUSTIS Pozemní stavby")}&body=${encodeURIComponent(body)}`;
       try {
-        window.location.href = href; showStatus("success", "Děkujeme za poptávku. Vaše zpráva byla odeslána. Ozveme se vám na uvedený kontakt a domluvíme další postup.");
+        window.location.href = href;
       } catch (error) {
-        showStatus("error", failMessage);
+        /* no mail client is not a delivery confirmation */
       }
+      showStatus("notice", failMessage);
     });
   }
 
