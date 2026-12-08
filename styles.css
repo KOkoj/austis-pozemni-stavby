@@ -8694,6 +8694,7 @@ html.has-media-parallax .gd-split figure > img {
 }
 
 .trio > h2,
+.trio > .trio-head h2,
 .flow-subpage .about-block-head h2,
 .flow-subpage .ref-project-heading h2,
 .flow-subpage .contact-detail-lead h2,
@@ -8804,27 +8805,41 @@ html.has-media-parallax .gd-split figure > img {
   }
 }
 
-.home-page #co-zajistime .trio-cta {
+.home-page #co-zajistime .trio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
   margin: 0 var(--flow-pad-x, 36px);
-  padding: 8px 0 36px;
 }
 
-.home-page #co-zajistime .trio-cta .btn {
+.home-page #co-zajistime .trio-head h2 {
+  margin: 0;
+}
+
+.home-page #co-zajistime .trio-head .btn {
+  flex: none;
   margin: 0;
   width: fit-content;
 }
 
-.home-page .trio-grid article .text-link {
-  display: inline-block;
-  margin-top: 4px;
-  font-size: 17px;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
+.home-page #co-zajistime .trio-grid article h3 {
+  margin-bottom: 22px !important;
 }
 
-.home-page .trio-grid article p:has(.text-link) {
-  margin-top: 14px !important;
+.home-page #co-zajistime .check-list {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .home-page #co-zajistime .trio-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-page #co-zajistime .trio-grid article h3 {
+    margin-bottom: 16px !important;
+  }
 }
 
 .line-list {
@@ -10874,7 +10889,7 @@ img[src*="placeholder-blueprint.svg"],
 .flow-subpage .contact-actions .btn,
 .flow-subpage .career-block .btn,
 .flow-subpage .about-prose .btn,
-.home-page #co-zajistime .trio-cta .btn {
+.home-page #co-zajistime .trio-head .btn {
   width: fit-content;
   min-width: 188px;
   max-width: 100%;
@@ -10924,7 +10939,7 @@ img[src*="placeholder-blueprint.svg"],
   .flow-subpage .contact-actions .btn,
   .flow-subpage .career-block .btn,
   .flow-subpage .about-prose .btn,
-  .home-page #co-zajistime .trio-cta .btn {
+  .home-page #co-zajistime .trio-head .btn {
     white-space: normal;
     width: fit-content;
     height: auto;
