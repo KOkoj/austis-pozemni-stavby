@@ -46,7 +46,6 @@ const sites = {
       "hero 3.png",
       "image 7.png",
       "austis-real-hero.png",
-      "austis-hq.png",
     ],
   },
   "austis-real": {
