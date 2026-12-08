@@ -15824,6 +15824,10 @@ html body .footer.site-footer small,
   margin: 0 0 18px;
 }
 
+.o-spolecnosti-page .about-intro-copy p {
+  text-wrap: pretty;
+}
+
 .o-spolecnosti-page main .about-prose {
   display: flex !important;
   flex-direction: column;
