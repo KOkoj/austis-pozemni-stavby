@@ -1074,20 +1074,14 @@
     }
 
     function setSlideCredit(credit) {
-      document.querySelectorAll(".slide-dots").forEach((badge) => {
-        let creditEl = badge.querySelector(".photo-credit");
+      document.querySelectorAll(".hero-photo-credit").forEach((el) => {
         if (!credit) {
-          if (creditEl) {
-            creditEl.remove();
-          }
+          el.textContent = "";
+          el.hidden = true;
           return;
         }
-        if (!creditEl) {
-          creditEl = document.createElement("p");
-          creditEl.className = "photo-credit";
-          badge.appendChild(creditEl);
-        }
-        creditEl.textContent = credit;
+        el.textContent = credit;
+        el.hidden = false;
       });
     }
 
