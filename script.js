@@ -804,6 +804,9 @@
           src: asWebpSrc(item.src || current.src),
           label: item.label || item.name || current.label,
           objectPosition: item.objectPosition || "",
+          srcset: item.srcset || "",
+          sizes: item.sizes || "",
+          credit: item.credit || "",
         };
       })
       .filter((slide) => slide.src);
@@ -1070,6 +1073,24 @@
       });
     }
 
+    function setSlideCredit(credit) {
+      document.querySelectorAll(".slide-dots").forEach((badge) => {
+        let creditEl = badge.querySelector(".photo-credit");
+        if (!credit) {
+          if (creditEl) {
+            creditEl.remove();
+          }
+          return;
+        }
+        if (!creditEl) {
+          creditEl = document.createElement("p");
+          creditEl.className = "photo-credit";
+          badge.appendChild(creditEl);
+        }
+        creditEl.textContent = credit;
+      });
+    }
+
     function stackIsVisible(stackEl) {
       return Boolean(stackEl?.getClientRects().length);
     }
@@ -1101,6 +1122,17 @@
         layer.style.objectPosition = slide.objectPosition;
       } else {
         layer.style.removeProperty("object-position");
+      }
+
+      if (slide.srcset) {
+        layer.setAttribute("srcset", slide.srcset);
+      } else {
+        layer.removeAttribute("srcset");
+      }
+      if (slide.sizes) {
+        layer.setAttribute("sizes", slide.sizes);
+      } else {
+        layer.removeAttribute("sizes");
       }
 
       if (layer.getAttribute("src") !== slide.src) {
@@ -1170,6 +1202,7 @@
       });
 
       setSlideLabel(slide.label);
+      setSlideCredit(slide.credit || "");
 
       window.setTimeout(() => {
         targets.forEach((target) => {

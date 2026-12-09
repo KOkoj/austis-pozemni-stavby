@@ -16350,3 +16350,206 @@ html body .footer.site-footer .footer-links li,
     padding-right: 20px;
   }
 }
+
+/* Logo AUSTIS Pozemní stavby: stacked PNG, size only via CSS. */
+html body .logo,
+html body .header .logo,
+html body .mobile-header .logo {
+  width: 85px;
+}
+
+html body .logo-mark,
+html body .header .logo-mark,
+html body .mobile-header .logo-mark,
+html body .austis-home .mobile-header .logo-mark,
+html body .austis-page .mobile-header .logo-mark {
+  width: 85px;
+  height: 102px;
+  overflow: visible;
+}
+
+html body .logo-img,
+html body .header .logo-img,
+html body .mobile-header .logo-img,
+html body .austis-home .mobile-header .logo-img,
+html body .austis-page .mobile-header .logo-img {
+  position: static;
+  left: auto;
+  top: auto;
+  display: block;
+  width: 85px;
+  height: 102px;
+  max-width: none;
+  object-fit: contain;
+}
+
+html body .scroll-nav-logo {
+  width: auto;
+  gap: 0;
+}
+
+html body .scroll-nav-logo .logo-mark {
+  width: auto;
+  height: auto;
+}
+
+html body .scroll-nav-logo .logo-img {
+  position: static;
+  width: auto;
+  height: 48px;
+  max-height: 48px;
+}
+
+html body .scroll-nav-logo .logo-sub {
+  display: none;
+}
+
+html body .footer .footer-brand {
+  margin: 0 0 12px;
+}
+
+html body .footer .footer-brand-logo {
+  display: block;
+  width: 83px;
+  height: 100px;
+  object-fit: contain;
+  filter: none;
+}
+
+.slide-dots .photo-credit,
+.mobile-hero .slide-dots .photo-credit {
+  flex: 1 0 100%;
+  display: block;
+  margin: 0;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+  white-space: normal;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.home-page .slide-dots,
+.austis-page .slide-dots,
+.flow-subpage .slide-dots {
+  flex-wrap: wrap;
+  align-content: center;
+  row-gap: 2px;
+}
+
+.home-page .slide-dots:has(.photo-credit),
+.austis-page .slide-dots:has(.photo-credit),
+.flow-subpage .slide-dots:has(.photo-credit) {
+  top: auto;
+  bottom: calc(100% - var(--hero-panel-top) + 4px);
+  overflow: visible;
+  height: auto;
+  min-height: 39px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.about-intro-media .photo-credit {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.home-page #spolecnost .about-teaser-copy p + p,
+.home-page #spolecnost .about-teaser-career p + p {
+  margin-top: 16px;
+}
+
+.home-page #spolecnost .about-teaser-copy .text-link,
+.home-page #spolecnost .about-teaser-career .text-link {
+  color: #fff;
+  border-bottom-color: currentColor;
+}
+
+.home-page #spoluprace .contact-steps {
+  padding-bottom: 16px;
+}
+
+.home-page #spoluprace .section-follow {
+  margin: 0 var(--flow-pad-x, 36px) 36px;
+}
+
+.austis-cta-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+@media (max-width: 1024px) {
+  html body .mobile-header .logo,
+  html body .austis-home .mobile-header .logo,
+  html body .austis-page .mobile-header .logo {
+    width: 66px;
+  }
+
+  html body .mobile-header .logo-mark,
+  html body .austis-home .mobile-header .logo-mark,
+  html body .austis-page .mobile-header .logo-mark {
+    width: 66px;
+    height: 80px;
+  }
+
+  html body .mobile-header .logo-img,
+  html body .austis-home .mobile-header .logo-img,
+  html body .austis-page .mobile-header .logo-img {
+    width: 66px;
+    height: 80px;
+  }
+
+  html body .scroll-nav-logo .logo-img {
+    height: 40px;
+    max-height: 40px;
+  }
+
+  .projekty-page .mobile-hero .slide-dots,
+  .austis-page .mobile-hero .slide-dots {
+    left: auto;
+    right: 0;
+    top: calc(var(--mobile-hero-media, 360px) - 86px);
+    bottom: auto;
+    width: min(260px, calc(100% - 16px));
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    z-index: 4;
+    overflow: visible;
+  }
+
+  .projekty-page .mobile-hero .slide-dots .mobile-hero-label,
+  .austis-page .mobile-hero .slide-dots .mobile-hero-label {
+    position: static;
+    display: block;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .austis-home .mobile-hero .slide-dots {
+    display: none;
+  }
+}
