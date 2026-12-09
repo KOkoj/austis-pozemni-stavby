@@ -16,6 +16,8 @@ const requiredFiles = [
   "script.js",
   "lenis.css",
   "lenis.min.js",
+  "motion.css",
+  "motion.js",
 ];
 const staticExtensions = new Set([".svg", ".ico", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
 
