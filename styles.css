@@ -3374,6 +3374,12 @@ button.project-link {
   white-space: nowrap;
 }
 
+@media (max-width: 1400px) {
+  .scroll-nav-inner .subpage-nav {
+    gap: 16px;
+  }
+}
+
 .scroll-nav-inner .subpage-nav a::after {
   bottom: 4px;
   background: currentColor;
@@ -16311,6 +16317,8 @@ html body .footer.site-footer .footer-links li,
   font-weight: inherit;
   letter-spacing: inherit;
   text-transform: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 @media (max-width: 600px) {

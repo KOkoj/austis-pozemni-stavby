@@ -2271,10 +2271,10 @@
 
   const siteSearchIndex = [
     { title: "Domov", hint: "Generální dodávky novostaveb a rekonstrukcí", href: "index.html", keywords: "domov domu homepage uvod novostavby rekonstrukce" },
-    { title: "Služby", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html", keywords: "sluzby realizace staveb dodavka rekonstrukce" },
+    { title: "Realizace staveb", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html", keywords: "sluzby realizace staveb dodavka rekonstrukce" },
     { title: "Generální dodávka", hint: "Novostavby a rekonstrukce", href: "sluzby.html#generalni-dodavka", keywords: "generalni dodavka smlouva" },
     { title: "Pozemní stavby", hint: "Novostavby a rekonstrukce", href: "sluzby.html#pozemni-stavby", keywords: "novostavba pozemni rekonstrukce" },
-    { title: "Realizace", hint: "Dokončené i právě realizované stavby", href: "projekty.html", keywords: "realizace reference seibert vranany liberec botanicka roztoky prodlouzena" },
+    { title: "Reference", hint: "Dokončené i právě realizované stavby", href: "projekty.html", keywords: "realizace reference seibert vranany liberec botanicka roztoky prodlouzena" },
     { title: "Vybrané realizace", hint: "Chata Seibert, Prodloužená, Vraňany, Liberec", href: "index.html#vybrane-realizace", keywords: "vybrane realizace" },
     { title: "Bytový dům Prodloužená", hint: "Praha – Velká Chuchle — v realizaci", href: "projekty.html#prodlouzena", keywords: "prodlouzena bytovy dum chuchle" },
     { title: "Chata Seibert", hint: "Pec pod Sněžkou — v realizaci", href: "projekty.html#seibert", keywords: "seibert chata pec snezka" },
@@ -2305,8 +2305,8 @@
   ].map((item) => ({ ...item, haystack: foldSearchText(`${item.title} ${item.hint} ${item.keywords}`) }));
 
   const searchFavorites = [
-    { title: "Služby", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html" },
-    { title: "Realizace", hint: "Dokončené i probíhající stavby", href: "projekty.html" },
+    { title: "Realizace staveb", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html" },
+    { title: "Reference", hint: "Dokončené i probíhající stavby", href: "projekty.html" },
     { title: "O společnosti", hint: "Skupina AUSTIS", href: "o-spolecnosti.html" },
     { title: "Kontakt", hint: "zakazky@austis.cz", href: "kontakt.html" },
     { title: "Poptat spolupráci", hint: "Formulář poptávky", href: "poptavka.html#poptavka-form" },
