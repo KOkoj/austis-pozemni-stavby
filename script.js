@@ -1910,7 +1910,7 @@
       dd.innerHTML =
         `<button type="button" class="austis-dd-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="${select.previousElementSibling?.textContent?.trim() || "Vyberte"}">` +
         `<span class="austis-dd-text">${label}</span>` +
-        `<svg class="austis-dd-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
+        `<svg class="austis-dd-caret" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M6 9l6 6 6-6"/></svg>` +
         `</button><ul class="austis-dd-menu" role="listbox" hidden>${items}</ul>`;
       select.classList.add("austis-native-select");
       select.setAttribute("tabindex", "-1");
@@ -2392,7 +2392,7 @@
       "</div>" +
       "</form>" +
       '<button type="button" class="site-search-close" data-search-close="true" aria-label="Zavřít hledání">' +
-      '<span aria-hidden="true">&times;</span>' +
+      '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M5 5l14 14M19 5L5 19"/></svg>' +
       "</button>" +
       "</div>";
     document.body.appendChild(overlay);
@@ -3188,7 +3188,7 @@
     btn.className = "back-to-top";
     btn.setAttribute("aria-label", "Zpět nahoru");
     btn.innerHTML =
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 6.2 5.6 12.6l1.4 1.4L12 9l5 5 1.4-1.4z"/></svg>';
+      '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M6 15l6-6 6 6"/></svg>';
     document.body.appendChild(btn);
 
     const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
