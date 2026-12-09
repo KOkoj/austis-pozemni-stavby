@@ -137,15 +137,17 @@
     animation: m-note-in var(--m-dur-ui) var(--m-ease-out) both;
   }
 
-  /* ---------- 6. Card photo hover: slow zoom inside the clipped frame (pointer devices) ---------- */
-  /* `scale` (individual property) so it never fights the parallax script's inline `transform`. */
+  /* ---------- 6. Card photo hover: same zoom as homepage picked cards ---------- */
+  /* Individual `scale` composes with initMediaParallax's inline translate3d.
+     `transform: scale()` on the same img was overwritten every frame → jump. */
   @media (hover: hover) and (pointer: fine) {
     .realizace-card .realizace-media img {
+      transform-origin: center center;
       transition: scale var(--m-dur-zoom) var(--m-ease-out);
     }
     .realizace-card:hover .realizace-media img,
-    .realizace-card:focus-within .realizace-media img {
-      scale: 1.035;
+    .realizace-card:focus-visible .realizace-media img {
+      scale: 1.05;
     }
   }
 

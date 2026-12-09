@@ -806,7 +806,6 @@
           objectPosition: item.objectPosition || "",
           srcset: item.srcset || "",
           sizes: item.sizes || "",
-          credit: item.credit || "",
         };
       })
       .filter((slide) => slide.src);
@@ -1073,18 +1072,6 @@
       });
     }
 
-    function setSlideCredit(credit) {
-      document.querySelectorAll(".hero-photo-credit").forEach((el) => {
-        if (!credit) {
-          el.textContent = "";
-          el.hidden = true;
-          return;
-        }
-        el.textContent = credit;
-        el.hidden = false;
-      });
-    }
-
     function stackIsVisible(stackEl) {
       return Boolean(stackEl?.getClientRects().length);
     }
@@ -1196,7 +1183,6 @@
       });
 
       setSlideLabel(slide.label);
-      setSlideCredit(slide.credit || "");
 
       window.setTimeout(() => {
         targets.forEach((target) => {

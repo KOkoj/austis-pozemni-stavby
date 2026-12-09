@@ -1123,6 +1123,7 @@ html.hero-precommit .hero-is-choreo .hero-side {
   height: 39px;
   overflow: visible;
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
   gap: 14px;
@@ -8201,7 +8202,7 @@ body.lightbox-open .mobile-nav-panel {
   letter-spacing: 0;
   font-size: 16px;
   line-height: 1.25;
-  white-space: normal;
+  white-space: nowrap;
   text-align: left;
   text-transform: none;
 }
@@ -8213,10 +8214,11 @@ body.lightbox-open .mobile-nav-panel {
   width: var(--hero-action-size, 224px);
   min-width: var(--hero-action-size, 224px);
   max-width: var(--hero-action-size, 224px);
-  height: auto;
+  height: 39px;
   min-height: 39px;
   box-sizing: border-box;
   overflow: hidden;
+  flex-wrap: nowrap;
 }
 
 .home-page .slide-dots strong,
@@ -12271,13 +12273,14 @@ body.search-overlay-open {
 }
 
 .realizace-media img {
-  transition: transform 320ms ease;
+  transform-origin: center center;
+  transition: scale 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .realizace-card:hover .realizace-media img,
   .realizace-card:focus-visible .realizace-media img {
-    transform: scale(1.03);
+    scale: 1.05;
   }
 }
 
@@ -14637,7 +14640,8 @@ html body .footer.site-footer small {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+  transition: scale 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .projekty-page .realizace-card .realizace-media.is-placeholder {
@@ -14671,7 +14675,20 @@ html body .footer.site-footer small {
 
 .projekty-page .realizace-card:hover .realizace-media img,
 .projekty-page .realizace-card:focus-visible .realizace-media img {
-  transform: scale(1.04);
+  scale: 1.05;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projekty-page .realizace-card .realizace-media img,
+  .realizace-card .realizace-media img {
+    transition: none;
+  }
+  .projekty-page .realizace-card:hover .realizace-media img,
+  .projekty-page .realizace-card:focus-visible .realizace-media img,
+  .realizace-card:hover .realizace-media img,
+  .realizace-card:focus-visible .realizace-media img {
+    scale: none;
+  }
 }
 
 .projekty-page .realizace-card:focus-visible {
@@ -16198,11 +16215,12 @@ dialog.lightbox:modal,
 .austis-page .slide-dots .slide-label,
 .flow-subpage .slide-dots strong,
 .flow-subpage .slide-dots .slide-label {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  white-space: normal;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -16402,27 +16420,6 @@ html body .footer .footer-brand-logo {
   filter: none;
 }
 
-.hero-photo-credit {
-  position: absolute;
-  z-index: 3;
-  left: calc(var(--content-left) + 12px);
-  top: calc(var(--hero-panel-top) - 28px);
-  margin: 0;
-  max-width: min(420px, calc(var(--content-width) - var(--hero-action-size, 224px) - 40px));
-  color: #fff;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.3;
-  text-transform: none;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-  pointer-events: none;
-}
-
-.hero-photo-credit[hidden] {
-  display: none;
-}
-
 .about-intro-media .photo-credit {
   position: absolute;
   z-index: 2;
@@ -16505,11 +16502,11 @@ html body .footer .footer-brand-logo {
     pointer-events: none;
   }
 
-  .mobile-hero .hero-photo-credit {
-    left: 16px;
-    right: auto;
-    top: calc(var(--mobile-hero-media, 360px) - 24px);
-    max-width: min(52%, 220px);
-    font-size: 12px;
+  .austis-page .mobile-hero .slide-dots .mobile-hero-label,
+  .projekty-page .mobile-hero .slide-dots .mobile-hero-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: min(70vw, 280px);
   }
 }
