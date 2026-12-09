@@ -16,6 +16,8 @@ const requiredFiles = [
   "script.js",
   "lenis.css",
   "lenis.min.js",
+  "motion.css",
+  "motion.js",
 ];
 const staticExtensions = new Set([".svg", ".ico", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
 
@@ -40,10 +42,6 @@ for (const entry of readdirSync(".", { withFileTypes: true })) {
 
 if (existsSync("assets")) {
   cpSync("assets", join(outputDir, "assets"), { recursive: true });
-  const originalsDir = join(outputDir, "assets", "photos", "rada-2026-11");
-  if (existsSync(originalsDir)) {
-    rmSync(originalsDir, { force: true, recursive: true });
-  }
 }
 
 console.log(`Static site built in ${outputDir}/`);

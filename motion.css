@@ -1,0 +1,213 @@
+/* ==========================================================================
+   AUSTIS motion layer v1  (shared system, identical on all four sites)
+   Tokens + reveal states + micro-interactions + page transition.
+   Rules: transform / opacity (and paint-only colour transitions) only.
+   Nothing here is visible-by-default-broken: hidden states exist ONLY under
+   .m-pre, which motion.js adds after load to elements still below the fold.
+   ========================================================================== */
+
+:root {
+  /* easing: the first two are the design system's own curves (style.md section 7) */
+  --m-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);     /* "standard entrance": panels, sections, lines */
+  --m-ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* "smooth out": hover movement, media, UI, cards */
+  --m-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* on-screen movement: underline wipe, progress */
+  --m-ease: cubic-bezier(0.25, 0.1, 0.25, 1);        /* = CSS "ease": colour / opacity-only changes */
+
+  /* duration */
+  --m-dur-press: 140ms;     /* :active press */
+  --m-dur-hover: 240ms;     /* buttons, links (system: 220-260) */
+  --m-dur-card: 280ms;      /* card hover (system: 260-280) */
+  --m-dur-ui: 320ms;        /* lightbox, accordion, form feedback */
+  --m-dur-reveal: 680ms;    /* cards / items entering */
+  --m-dur-panel: 820ms;     /* whole panels entering (system: 760-820) */
+  --m-dur-zoom: 640ms;      /* photo hover zoom (system: 640 on .picked-media) */
+  --m-dur-media: 1100ms;    /* photo settle on reveal */
+  --m-dur-wipe: 520ms;      /* underline wipe */
+
+  /* distance */
+  --m-rise-panel: 56px;     /* panels: identical to the existing .flow-first reveal on the sister sites */
+  --m-rise: 18px;           /* cards, items */
+  --m-rise-sm: 10px;        /* text, small items */
+  --m-media-from: 1.06;     /* photo settle start scale */
+}
+@media (max-width: 1024px) { :root { --m-rise-panel: 40px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- 1. Scroll reveal (once). Hidden ONLY while .m-pre is present ---------- */
+  [data-m].m-pre { transition: none; }
+  [data-m="panel"].m-pre,
+  [data-m="rise"].m-pre,
+  [data-m="rise-sm"].m-pre {
+    opacity: 0;
+    transform: translate3d(0, var(--m-rise), 0);
+  }
+  [data-m="panel"].m-pre { transform: translate3d(0, var(--m-rise-panel), 0); }
+  [data-m="rise-sm"].m-pre { transform: translate3d(0, var(--m-rise-sm), 0); }
+  [data-m="fade"].m-pre { opacity: 0; }
+
+  [data-m="rise"].m-pre.m-in,
+  [data-m="rise-sm"].m-pre.m-in,
+  [data-m="fade"].m-pre.m-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--m-dur-reveal) var(--m-ease-out) var(--m-delay, 0ms),
+      transform var(--m-dur-reveal) var(--m-ease-out) var(--m-delay, 0ms);
+  }
+  [data-m="panel"].m-pre.m-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--m-dur-panel) var(--m-ease-enter) var(--m-delay, 0ms),
+      transform var(--m-dur-panel) var(--m-ease-enter) var(--m-delay, 0ms);
+  }
+
+  /* ---------- 2. Photo settle: frame stays put, <img> eases from 1.06 -> 1 ---------- */
+  /* Uses the individual `scale` property so it composes with the parallax
+     script's inline `transform: translate3d()` instead of fighting it. */
+  [data-m="media"].m-pre img {
+    opacity: 0;
+    scale: var(--m-media-from);
+  }
+  [data-m="media"].m-pre.m-in img {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity 700ms var(--m-ease) var(--m-delay, 0ms),
+      scale var(--m-dur-media) var(--m-ease-out) var(--m-delay, 0ms);
+  }
+
+  /* ---------- 3. Link underline wipe (hover/focus, pointer devices only) ---------- */
+  /* motion.js sets data-m-link on the short text links listed in its config.
+     The static 1px underline stays; the ::after line re-draws on hover. */
+  a[data-m-link] { position: relative; }
+  a[data-m-link]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a[data-m-link]:hover::after,
+    a[data-m-link]:focus-visible::after {
+      animation: m-wipe var(--m-dur-wipe) var(--m-ease-in-out) both;
+    }
+  }
+  @keyframes m-wipe {
+    0%   { transform: scaleX(1); transform-origin: right center; }
+    45%  { transform: scaleX(0); transform-origin: right center; }
+    55%  { transform: scaleX(0); transform-origin: left center; }
+    100% { transform: scaleX(1); transform-origin: left center; }
+  }
+  /* The wipe line sits on top of the existing border-bottom, so hide the border
+     only where the link had one (motion.js marks those with data-m-link="border"). */
+  a[data-m-link="border"] { border-bottom-color: transparent !important; }
+  a[data-m-link="border"]::after { transform: scaleX(1); }
+  @media (hover: hover) and (pointer: fine) {
+    a[data-m-link="border"]:hover::after,
+    a[data-m-link="border"]:focus-visible::after {
+      animation: m-wipe var(--m-dur-wipe) var(--m-ease-in-out) both;
+    }
+  }
+
+  /* ---------- 4. Press feedback on buttons (all pointer types) ---------- */
+  .btn:active,
+  button.btn:active,
+  .inquiry-submit:active,
+  .inquiry-submit-btn:active {
+    transform: scale(0.98);
+    transition: transform var(--m-dur-press) var(--m-ease-out);
+  }
+
+  /* ---------- 5. Form feedback: invalid / status messages ease in ---------- */
+  @keyframes m-note-in {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to   { opacity: 1; transform: none; }
+  }
+  .inquiry-status:not([hidden]),
+  .inquiry-field.is-invalid .field-error,
+  .inquiry-field.is-invalid .inquiry-error,
+  .inquiry-consent.is-invalid .field-error {
+    animation: m-note-in var(--m-dur-ui) var(--m-ease-out) both;
+  }
+
+  /* ---------- 6. Card photo hover: slow zoom inside the clipped frame (pointer devices) ---------- */
+  /* `scale` (individual property) so it never fights the parallax script's inline `transform`. */
+  @media (hover: hover) and (pointer: fine) {
+    .realizace-card .realizace-media img {
+      transition: scale var(--m-dur-zoom) var(--m-ease-out);
+    }
+    .realizace-card:hover .realizace-media img,
+    .realizace-card:focus-within .realizace-media img {
+      scale: 1.035;
+    }
+  }
+
+  /* ---------- 7. Custom dropdown (.austis-dd) menu: short fade + 4px drop, origin top ---------- */
+  @keyframes m-menu-in {
+    from { opacity: 0; transform: translate3d(0, -4px, 0); }
+    to   { opacity: 1; transform: none; }
+  }
+  .austis-dd-menu:not([hidden]) {
+    transform-origin: top left;
+    animation: m-menu-in 160ms var(--m-ease-out) both;
+  }
+
+  /* ---------- 8. Mobile menu: links settle in one after another when the panel opens ---------- */
+  @media (max-width: 1024px) {
+    .mobile-nav-panel .mobile-nav a,
+    .mobile-nav-panel .mobile-nav-cta {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 200ms var(--m-ease), transform 200ms var(--m-ease);
+    }
+    .mobile-nav-panel.is-open .mobile-nav a,
+    .mobile-nav-panel.is-open .mobile-nav-cta {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 280ms var(--m-ease-out) var(--m-menu-delay, 60ms),
+        transform 360ms var(--m-ease-out) var(--m-menu-delay, 60ms);
+    }
+    .mobile-nav-panel.is-open .mobile-nav a:nth-child(2) { --m-menu-delay: 100ms; }
+    .mobile-nav-panel.is-open .mobile-nav a:nth-child(3) { --m-menu-delay: 140ms; }
+    .mobile-nav-panel.is-open .mobile-nav a:nth-child(4) { --m-menu-delay: 180ms; }
+    .mobile-nav-panel.is-open .mobile-nav a:nth-child(5) { --m-menu-delay: 220ms; }
+    .mobile-nav-panel.is-open .mobile-nav-cta { --m-menu-delay: 280ms; }
+  }
+
+  /* ---------- 9. <dialog> lightbox (Pozemní and Real only; Stavební and a.s. have no lightbox element in their HTML): fade + settle on open ---------- */
+  /* Stavební and a.s. have no <dialog> lightbox in their HTML; nothing to do there. */
+  dialog.lightbox[open] {
+    opacity: 1;
+    transition: opacity var(--m-dur-ui) var(--m-ease-out);
+  }
+  @starting-style {
+    dialog.lightbox[open] { opacity: 0; }
+    dialog.lightbox[open] .lightbox-stage { transform: scale(0.97); }
+  }
+
+  /* ---------- 10. Cross-document page transition (progressive enhancement) ---------- */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: m-vt-out 140ms var(--m-ease) both; }
+  ::view-transition-new(root) { animation: m-vt-in 260ms var(--m-ease-out) both; }
+  @keyframes m-vt-out { to   { opacity: 0; } }
+  @keyframes m-vt-in  { from { opacity: 0; } }
+}
+
+/* ==========================================================================
+   Pozemní only: the 01-04 step numbers on the homepage are opacity:0 until JS adds
+   .is-in-view.  Keep them visible when JavaScript is off.
+   ========================================================================== */
+@media (scripting: none) {
+  .home-page #spoluprace .contact-step-num {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
