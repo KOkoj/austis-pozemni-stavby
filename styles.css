@@ -10032,7 +10032,7 @@ img[src*="placeholder-blueprint.svg"],
 
 .text-link:hover,
 .text-link:focus-visible {
-  color: var(--red);
+  color: inherit;
 }
 
 .picked-section,
@@ -12922,7 +12922,7 @@ html.has-media-parallax .realizace-media > img {
 
 .picked-all-link:hover,
 .picked-all-link:focus-visible {
-  color: var(--red);
+  color: inherit;
 }
 
 a.about-teaser-career {
