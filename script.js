@@ -2256,7 +2256,7 @@
   }
 
   const siteSearchIndex = [
-    { title: "Úvod", hint: "Generální dodávky novostaveb a rekonstrukcí", href: "index.html", keywords: "uvod domov domu homepage uvod novostavby rekonstrukce" },
+    { title: "Úvod", hint: "Generální dodávky novostaveb a rekonstrukcí", href: "index.html", keywords: "uvod domov domu homepage novostavby rekonstrukce" },
     { title: "Realizace staveb", hint: "Generální dodávka a pozemní stavby", href: "sluzby.html", keywords: "sluzby realizace staveb dodavka rekonstrukce" },
     { title: "Generální dodávka", hint: "Novostavby a rekonstrukce", href: "sluzby.html#generalni-dodavka", keywords: "generalni dodavka smlouva" },
     { title: "Pozemní stavby", hint: "Novostavby a rekonstrukce", href: "sluzby.html#pozemni-stavby", keywords: "novostavba pozemni rekonstrukce" },
