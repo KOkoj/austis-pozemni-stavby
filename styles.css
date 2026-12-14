@@ -16547,3 +16547,41 @@ html body .footer .footer-brand-logo {
     height: 26px;
   }
 }
+
+
+/* Sjednocené zarovnání textu: běžný text vlevo, jedna mřížka a jednotná délka řádku */
+main p,
+main li,
+main dd {
+  text-align: left;
+}
+
+.o-spolecnosti-page .about-intro-copy p {
+  max-width: 52ch;
+  font-size: 20px !important;
+  line-height: 1.6 !important;
+}
+
+.o-spolecnosti-page .career-band-copy {
+  padding-left: var(--flow-pad-x, 36px);
+  padding-right: var(--flow-pad-x, 36px);
+}
+
+.o-spolecnosti-page .career-band-copy > p,
+.o-spolecnosti-page .career-roles li,
+.o-spolecnosti-page .career-interest p {
+  max-width: none;
+  text-wrap: pretty;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.o-spolecnosti-page .career-band-copy > p {
+  margin-left: 0;
+}
+
+
+.kontakt-page .contact-steps li p {
+  font-size: 17px;
+  line-height: 1.6;
+}
